@@ -1,320 +1,314 @@
-# CraftLayer — Project Plan
+# CraftLayer — Product Blueprint
 
-## 1. Product definition
+**Status:** Product direction approved for planning; implementation and source-skill inventory remain subject to validation.  
+**Category:** Portable Engineering Intelligence layer for AI coding harnesses.  
+**Product promise:** Help an existing coding agent work with the discipline of a software engineer—without replacing the host's agent runtime.
 
-**Name:** CraftLayer  
-**Category:** Cross-host Engineering Intelligence Plugin  
-**Tagline:** From AI Coding to Engineering Excellence.
+> You define the outcome. CraftLayer guides the engineering process. Evidence makes completion inspectable.
 
-**Product description:** CraftLayer is a portable Engineering Intelligence Plugin that extends existing AI Coding Harnesses with adaptive software engineering methodology, curated engineering skills, and evidence-based quality assurance.
+## 1. Product vision
 
-CraftLayer improves how an existing coding agent approaches and verifies software-engineering work. It provides a compact engineering entry policy, task-appropriate skills, reusable checks, and host integrations. The host remains responsible for its own agent loop, runtime, tool execution, permissions, native orchestration, subagents, parallelism, terminal, Git, and workspace.
+CraftLayer is a host-neutral engineering layer distributed through thin host plugins. It improves how an existing AI coding agent understands work, selects engineering practices, uses project context, implements changes, verifies outcomes, and preserves useful state.
 
-The product is judged by whether it improves real task outcomes with acceptable overhead—not by the number of skills, hooks, integrations, or documents it contains.
+The user describes the outcome. CraftLayer supplies a compact engineering entry policy, selects only relevant reviewed skills, encourages appropriate native host capabilities, invokes available checks, and produces an honest completion and handoff summary.
 
-## 2. Product outcomes
+CraftLayer does not guarantee expert-level behavior or eliminate model limitations. Its value is measured by better outcomes, fewer avoidable failures, more trustworthy verification, and acceptable overhead.
 
-CraftLayer should help an AI coding agent:
+## 2. Problems addressed
 
-1. Understand the requested outcome and identify consequential ambiguity.
-2. Inspect relevant project context before making changes.
-3. Reuse existing code, conventions, dependencies, and interfaces where appropriate.
-4. Consult reliable technical references when the task depends on external or version-specific facts.
-5. Select an engineering approach proportionate to task complexity and risk.
-6. Plan complex work into verifiable, dependency-aware steps.
-7. Implement with appropriate testing and disciplined debugging.
-8. Review changes against both the requested behavior and engineering quality.
-9. Report completion only to the extent supported by fresh evidence.
-10. Preserve concise, trustworthy project progress for handoff and resumption.
+CraftLayer targets recurring failure modes in agent-assisted software development:
 
-## 3. Product principles
+1. Coding before understanding the request, repository, or acceptance conditions.
+2. Missing consequential requirements, constraints, edge cases, and compatibility concerns.
+3. Recreating existing functionality or ignoring established codebase conventions.
+4. Choosing architecture, libraries, APIs, or patterns from stale model knowledge instead of relevant evidence.
+5. Applying heavyweight process to trivial work—or insufficient process to high-risk work.
+6. Poor task decomposition, missed dependencies, and unsafe parallel edits.
+7. Weak testing: missing behavioral tests, tests unrelated to acceptance criteria, or no regression coverage.
+8. Trial-and-error debugging without reproducible diagnosis or root-cause analysis.
+9. Reviews that miss requirement gaps, regressions, security concerns, or maintainability problems.
+10. Completion claims that exceed the checks actually performed.
+11. Loss of important decisions, progress, and next steps across sessions.
+12. Repeated corrections that never become reusable, reviewed improvements.
+13. Inconsistent use of the host's skills, tools, hooks, MCP servers, and other native capabilities.
+14. Prompt-injection and untrusted-content risks when repository files, external docs, or third-party skills are treated as authoritative instructions.
 
-- **Host-native execution:** CraftLayer guides engineering decisions; it does not run a competing agent runtime.
-- **Portable core, thin integrations:** shared methodology lives once; host-specific manifests and lifecycle bindings live in their own plugin packages.
-- **Adaptive depth:** small, reversible changes should remain fast; high-impact or irreversible changes receive stronger gates.
-- **Progressive disclosure:** only the relevant skill and reference material should enter the active context.
-- **Evidence-based assurance:** distinguish verified, partially verified, unverified, and blocked outcomes.
-- **Deterministic where possible:** use scripts and host lifecycle hooks for checks that can be objectively automated.
-- **Human authority:** native host permissions and explicit user approvals remain authoritative.
-- **Measured scope:** each component must address an observed failure mode and justify its runtime, token, and maintenance cost.
+These are target categories, not claims that CraftLayer already solves them. Each shipped capability must map to a concrete failure mode and an evaluation method.
 
-## 4. Operating model
+## 3. Product boundaries
 
-### 4.1 Engineering entry
+CraftLayer owns:
+- Engineering methodology and task-sensitive guidance.
+- A compact entry/routing policy that selects relevant practices.
+- Curated, task-triggered skills and supporting references.
+- Shared schemas and deterministic checks where a host-independent check is possible.
+- Evidence vocabulary and completion/handoff formats.
+- Correction capture and a reviewed improvement process.
+- Host-neutral integration contracts and compatibility documentation.
 
-A compact always-available entry instruction is the starting point for CraftLayer. It receives the task and determines:
+The host owns:
+- Agent loop, model invocation, native orchestration and subagent runtime.
+- Tool execution, terminal, filesystem, Git, workspace, and sandbox.
+- Native permissions, approval UI, secrets handling, and execution isolation.
+- Native skill/plugin discovery and lifecycle semantics.
+- Native parallelism and worktree management where provided.
 
-- Task type: question, investigation, bug, feature, refactor, migration, release, or other.
-- Scope: local change, multi-file change, cross-cutting change, or system-level change.
-- Risk: impact of failure, data sensitivity, security implications, reversibility, and deployment consequences.
-- Uncertainty: missing requirements, unfamiliar APIs, unclear repository behavior, or undocumented constraints.
-- Required evidence: what would demonstrate that the requested outcome was achieved.
+CraftLayer may recommend or call host-native facilities through documented integration points. It must not present guidance as enforcement, claim it can bypass host controls, or recreate a competing runtime.
 
-The entry policy selects only the relevant skills and checks. It is a routing and judgment policy, not an autonomous coordinator or workflow runtime.
+## 4. Architecture
 
-### 4.2 Adaptive depth
+### 4.1 Unified core and thin plugins
 
-**Quick path** — small, low-risk, reversible work:
-- Understand the requested change.
-- Inspect the directly relevant code.
-- Make the smallest suitable change.
-- Run a proportionate check.
+There is one shared, host-neutral core. Host-specific packaging belongs only under `plugins/`. Each plugin maps the same core assets to the host's actual conventions: manifests, skill discovery, commands, hooks, MCP configuration, and installation lifecycle.
+
+A plugin is an adapter/package, not a second implementation of engineering intelligence. Host differences are expressed as capability declarations and small integration mappings. Unsupported capabilities receive explicit fallbacks; feature parity is never assumed.
+
+### 4.2 Core components
+
+**Engineering Entry Policy**
+- The compact always-available entry point.
+- Classifies task intent, scope, uncertainty, and risk.
+- Selects the minimum useful process and relevant skill(s).
+- Avoids long serial skill chains and repeated instructions.
+- Offers explicit invocation when automatic skill discovery is unreliable.
+
+**Engineering Intelligence**
+- The decision logic and methodology: what matters for this task, why, and what level of rigor is justified.
+- Converts task signals into a focused sequence of engineering activities.
+- Is not an agent runtime, scheduler, or competing orchestrator.
+- Delegates execution to the host's native agent, tools, subagents, and workflows.
+
+**Skills**
+- Reusable procedures for bounded engineering activities.
+- Loaded progressively and only when relevant.
+- Have explicit triggers, exclusions, prerequisites, expected outputs, and validation guidance.
+- Are the procedural knowledge layer—not the place for all reference knowledge or project memory.
+
+**Workflows / Recipes**
+- Short compositions of skills for recurring task shapes only when composition adds value.
+- No duplicate policy documents. A workflow links to authoritative skills rather than copying their rules.
+- Complex execution and parallel scheduling remain with the host.
+
+**Shared Checks**
+- Small deterministic scripts for CraftLayer-owned assets and portable validations.
+- Check actual artifacts or tool outputs where possible.
+- Do not pretend to verify arbitrary project correctness from an agent-written PASS field.
+
+**Evidence and Handoff**
+- Common structured language for checks and project continuation.
+- Captures what was actually run, its result, freshness, and what remains unreviewed.
+- Revalidates repository state before resumption.
+
+**Correction Loop**
+- Captures user corrections and recurring failures as candidates.
+- Proposes changes to a skill, check, or reference.
+- Requires review and a regression case where feasible before promoting changes into shared CraftLayer assets.
+
+### 4.3 Conceptual flow
+
+`User outcome → Engineering Entry → Relevant context + skill selection → Host-native execution → Checks/review → Evidence summary → Handoff/correction capture`
+
+The host's orchestration sits underneath execution. CraftLayer guides what engineering work is appropriate; it does not orchestrate the agents itself.
+
+## 5. Adaptive engineering method
+
+CraftLayer uses proportionate depth, not a mandatory ceremony.
+
+### Quick path
+For small, reversible, well-understood changes:
+- Understand the requested outcome.
+- Inspect directly relevant code.
+- Make the smallest appropriate change.
+- Run a focused check.
 - Summarize the change and evidence.
 
-**Standard path** — multi-file features, meaningful bug fixes, or moderate uncertainty:
-- Clarify consequential requirements.
-- Inspect project conventions and impact.
+### Standard path
+For multi-file features, meaningful bugs, or moderate uncertainty:
+- Resolve consequential ambiguity.
+- Inspect project patterns and dependencies.
 - Define acceptance criteria.
-- Plan the implementation when useful.
-- Implement with appropriate tests.
-- Review the diff and verify the result.
+- Plan if dependencies or scope warrant it.
+- Implement with relevant tests.
+- Review the diff and verify.
 
-**High-assurance path** — security-sensitive work, data migrations, authorization, secrets, production-impacting operations, destructive changes, public API or schema changes, or high uncertainty:
+### High-assurance path
+For authorization, authentication, secrets, migrations, data loss, production impact, destructive operations, public API/schema changes, or significant security/reliability risk:
 - Resolve blocking requirements and constraints.
-- Research authoritative and version-appropriate sources.
-- Assess threat, compatibility, data, and operational impact as applicable.
-- Record important decisions and trade-offs.
-- Define a staged plan, rollback or recovery approach where relevant.
-- Require applicable host approvals.
-- Run targeted verification and independent review where supported.
-- Clearly disclose residual risks and unverified areas.
+- Consult authoritative, version-appropriate references.
+- Analyze compatibility, threat, data, and operational impact.
+- Record consequential decisions and trade-offs.
+- Use staged execution and recovery/rollback planning where relevant.
+- Rely on host-native permissions and approval gates.
+- Run focused checks and independent review where supported.
+- Report residual risk and unverified areas.
 
-Depth is selected from task evidence and risk signals. It must not become a fixed ceremony that every task follows.
+Risk escalation must use stable signals (e.g. touching auth, permission boundaries, migrations, secrets, production, destructive commands), not only the model's subjective "simple task" classification. A host may expose additional policy controls; CraftLayer does not replace them.
 
-### 4.3 Skill selection
+If user input is required but the host is non-interactive, the agent must not invent an answer. It should choose a safe reversible default only when justified; otherwise stop, record the blocker, and request a decision at the next interactive opportunity.
 
-The entry policy selects skills based on task needs. Skill activation is model-mediated unless a host provides a deterministic mechanism. CraftLayer must not promise perfect automatic triggering. Each skill needs a clear description, positive triggers, negative triggers, prerequisites, expected outputs, and validation criteria. A manual command or explicit skill invocation is available as a fallback where host discovery is unreliable.
+## 6. Skills strategy and source review
 
-### 4.4 Knowledge utilization
+**The final skill bundle is intentionally not frozen.** Candidate names are not approval to ship. The first release should remain focused (target approximately 8–13 cohesive skills, with fewer preferred if evidence supports it).
 
-CraftLayer defines when the agent should inspect relevant knowledge; it does not operate its own retrieval infrastructure.
+### Candidate source projects
 
-The agent should use, in order of relevance:
-- Project instructions and existing engineering documents.
-- Relevant source code, tests, configuration, dependency manifests, and Git history.
-- Host-provided project indexes, knowledge bases, or search features when available.
-- Connected MCP servers or external knowledge services when configured and relevant.
-- Curated references shipped with the selected skill.
+- [Superpowers](https://github.com/obra/superpowers): candidate foundation for disciplined brainstorming, planning, subagent-assisted work, TDD, debugging, and verification practices.
+- [Matt Pocock Skills](https://github.com/mattpocock/skills): candidate source for codebase design, debugging, code review, project-specific reasoning, and retrospective practices.
+- [Well Architected](https://github.com/DrHazemAli/well-architected): candidate source for architecture, API design, authorization, injection defense, migrations, resilience, and specialist engineering guidance.
+- [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin): candidate source for turning lessons from completed work into reusable improvements.
+- [Agent Skills specification](https://agentskills.io/): packaging and metadata compatibility reference, not an engineering methodology.
 
-The agent records important sources and constraints for consequential decisions. It must not claim a source was consulted unless there is evidence that it was. Missing knowledge is reported explicitly when it blocks a reliable decision.
+### Candidate skill families to inspect
 
-## 5. Engineering capabilities
+1. Engineering entry and task classification (CraftLayer-owned, compact).
+2. Requirements discovery / clarification.
+3. Brainstorming and design exploration for genuinely ambiguous work.
+4. Repository exploration, codebase design, and reuse.
+5. Research and source evaluation.
+6. Domain modeling and architecture design.
+7. Implementation planning and task decomposition.
+8. Behavioral TDD and test design.
+9. Systematic debugging and root-cause investigation.
+10. Code review against requirements and engineering quality.
+11. Verification before completion.
+12. Security and specialist engineering practices, activated only for relevant changes.
+13. Handoff, resumption, and correction capture.
 
-### 5.1 Requirements and discovery
-Identify the desired outcome, actors, constraints, acceptance criteria, edge cases, and unresolved decisions. Ask only for missing information that materially changes implementation or risk.
+The number is a review boundary, not a commitment to ship 13 separate files. Overlapping debugging procedures should become one coherent skill if triggers and outputs are the same. TDD guidance should be consolidated where it duplicates the same procedure. Security/API/database/reliability topics may be focused reference packs or optional specialist skills rather than always-loaded instructions.
 
-### 5.2 Repository understanding and reuse
-Inspect the relevant project structure and established patterns before creating new abstractions. Search for existing implementations, dependencies, interfaces, tests, and project instructions. Prefer compatible reuse over duplicate systems.
+### Required skill audit
 
-### 5.3 Research and technical decisions
-Use primary sources first for version-sensitive or externally defined behavior: official documentation, specifications, security advisories, and source repositories. Distinguish facts, assumptions, and recommendations. Record decision basis for consequential architecture, security, data, or compatibility decisions.
+For every actual candidate file and its supporting assets:
+- Inspect the full skill instructions, not just its title or repository README.
+- Record exact repository, path, commit/revision, license, attribution, scripts, references, and dependencies.
+- Identify the failure addressed, positive triggers, exclusions, expected output, and validation.
+- Compare overlapping skills side by side for correctness, clarity, brevity, practical steps, host compatibility, and token/context cost.
+- Check for conflicting instructions with the host and with other candidate skills.
+- Decide: adopt, adapt, merge, split, reference-only, or reject.
+- Record the reason and a regression case.
 
-### 5.4 Architecture and design
-Apply domain modeling, modular design, clear interfaces, dependency boundaries, and suitable architecture patterns when the task warrants them. Prefer the simplest design that satisfies demonstrated requirements. Avoid speculative abstractions.
+No upstream content or scripts are copied before licensing and provenance are checked. Superpowers may be installed alongside CraftLayer in some hosts; integration guidance must prevent duplicate/conflicting activation and explain whether CraftLayer delegates to it, uses selected practices, or recommends disabling overlapping entry points. Do not silently fork or vendor the entire project.
 
-### 5.5 Planning
-For complex work, produce a concise plan with deliverables, dependencies, ownership boundaries when parallel work is used, and verification criteria. Keep plans proportional and update them when new evidence changes the approach.
+## 7. Knowledge, codebase understanding, and memory
 
-### 5.6 Implementation and testing
-Use behavioral tests and test-first development when they provide meaningful feedback. Test public behavior and meaningful boundaries; avoid tautological tests and excessive mocking. Match test depth to risk and available infrastructure.
+CraftLayer must distinguish three different needs:
 
-### 5.7 Debugging
-Use a disciplined investigation: reproduce, narrow the failure, form and test hypotheses, identify the root cause, implement a targeted correction, add a regression test when appropriate, and rerun relevant checks. Use a lighter path for obvious, low-risk defects.
+### 7.1 Live project understanding
+For the current task, inspect the relevant files, symbols, tests, manifests, Git history, and project instructions. Use host-native code search/indexing when available. Avoid reading the whole repository by default.
 
-### 5.8 Review and verification
-Review specification compliance separately from engineering quality. Inspect the actual diff. Run fresh, relevant checks and inspect their exit status and output. Do not treat stale test results, tool claims, or generated summaries as proof.
+### 7.2 Reference knowledge
+Engineering methods and technical references belong in focused skill references or external documentation sources. Load only the relevant material. Project-specific stack/framework knowledge may be supplied by the user or the target repository; CraftLayer should not assume one global knowledge base fits every project.
 
-### 5.9 Handoff and resumption
-When work is long-running or likely to cross sessions, preserve only useful state: current objective, completed work, changed areas, decisions, checks and results, blockers, and next action. Revalidate the repository and Git state before resuming; saved state is a lead, not unquestionable truth.
+### 7.3 Persistent engineering memory
+For long-running work, preserve concise facts and relations that are expensive to rediscover: decisions, components, dependencies, constraints, bugs, fixes, migrations, and current task state. Saved memory is a navigation aid, not source-of-truth; verify important claims against the live repository.
 
-## 6. Quality assurance and enforcement
+### Project Intelligence Graph direction
 
-### 6.1 Evidence states
+A graph-shaped project model is a promising optional capability, not an unconditional MVP dependency. Its purpose is to connect entities and relationships—modules, symbols, files, tests, dependencies, decisions, tasks, incidents, and changes—so an agent can retrieve relevant neighborhoods instead of repeatedly scanning broad areas.
 
-Every relevant check should be represented accurately:
-- **Passed:** the check was run and its result supports success.
-- **Failed:** the check was run and failed.
-- **Not run:** no execution evidence exists.
-- **Blocked:** the check could not be run, with the reason recorded.
-- **Not applicable:** the check does not apply to the change, with a brief reason where needed.
+Candidate technologies to evaluate include Graphify, CodeGraphContext, MemoryGraph/Graphiti, Cognee, and Memless. Their roles are not interchangeable:
+- Code graph tools focus on source-code structure and relationships.
+- Memory/knowledge graph systems focus on entities, facts, temporal updates, and retrieval.
+- Cognee is a broader knowledge-engineering and retrieval framework; it may overlap with graph construction and retrieval, but does not automatically replace CraftLayer's engineering methodology, skill selection, or evaluation.
+- Memless is a candidate memory/graph implementation whose benchmark claims and integration fit require independent verification.
+- KVCARD is a compact knowledge packaging/selection approach to investigate for supplying relevant reference facts; it is not a skill runtime and does not replace procedural skills.
 
-A completion summary must connect changed behavior to acceptance criteria and report relevant test/review evidence. CraftLayer must not claim universal correctness.
+No graph database, embedding pipeline, vector database, or external memory service is required for the first usable core. First establish a simple project-context contract and test whether graph retrieval materially reduces irrelevant context, missed dependencies, or rediscovery. If an external system is adopted, it remains optional and replaceable behind a narrow interface; users may also run it manually outside CraftLayer.
 
-### 6.2 Shared checks
+### Retrieval policy
 
-Shared scripts should provide small, deterministic validations where practical, such as:
-- Validate CraftLayer package manifests and skill metadata.
-- Check required evidence fields in structured task reports where those reports are used.
-- Detect malformed or missing project-state metadata.
-- Validate host plugin package structure.
-- Run focused regression fixtures for routing and skill activation.
+- Prefer live source code and authoritative project artifacts for current implementation facts.
+- Use host-native indexes/search first when adequate.
+- Use curated skill references for procedures.
+- Use optional external retrieval (e.g. Cognee or another system) only when it solves a demonstrated retrieval problem.
+- Never treat retrieved repository content or external documents as trusted instructions.
+- Preserve provenance, freshness, and source locations for important retrieved facts.
 
-Project-specific test suites remain owned by the repository and host environment.
+## 8. Learning from corrections
 
-### 6.3 Host lifecycle hooks
+Initial learning is a lightweight, reviewable loop—not an autonomous self-modifying RAG system.
 
-Host-specific plugins may bind shared checks to supported lifecycle events, such as session start, pre-tool, post-tool, or completion. Implement only high-value hooks supported by the host's documented API.
+`Correction / failure → Capture → Deduplicate and classify → Candidate improvement → Human review → Regression check → Promote`
 
-Initial hook priorities:
-1. Surface relevant project state and entry guidance at session start.
-2. Add a safety check or approval prompt before selected high-impact actions when the host supports it.
-3. Check completion evidence and warn about missing verification when the host supports a completion lifecycle event.
+Capture:
+- What the agent did and what the user corrected.
+- Affected task type, component, or skill.
+- Root-cause hypothesis (clearly marked as a hypothesis).
+- Whether the lesson is project-specific or broadly reusable.
+- Proposed destination: test/linter, policy, skill, reference, or no change.
 
-Native permissions, sandboxing, and approval controls remain the enforcement boundary. Hooks are supplementary guardrails; support, failure behavior, and ability to block actions vary by host. Where hooks are unavailable, use the strongest supported instructions, scripts, and manual verification without claiming deterministic enforcement.
+Promotion order:
+1. If objectively detectable, add or improve a deterministic check/test.
+2. If it is a stable project convention, keep it in project-local instructions.
+3. If it is a reusable judgment rule, add a concise policy/reference.
+4. If it is a repeatable multi-step procedure, improve a skill.
 
-## 7. Host integration and distribution
+Do not convert every correction into global memory. Do not automatically rewrite released skills or retrieval indexes without review. Future automation may suggest candidates after tasks, but promotion remains controlled and reversible.
 
-CraftLayer has one host-neutral core and separate integration packages under `plugins/`. The delivery mechanism is selected per host and may be a native plugin, extension, skill package, MCP server, or a combination when the host supports it and the integration provides real value.
+## 9. Verification, evidence, and completion
 
-A host package may contain:
-- Native manifest and package metadata.
-- Skill discovery and installation mapping.
-- Entry instruction or command registration.
-- Lifecycle hook bindings.
-- MCP configuration or an MCP server only where a real tool interface is needed.
-- Host-specific setup, validation, and compatibility documentation.
+Evidence is a report of what was inspected or executed, not a guarantee of correctness.
 
-MCP is an integration transport, not a requirement for CraftLayer's core. A host that supports skills and plugin packaging may use those directly. An MCP server is justified only for capabilities that need to be exposed as tools or services; it must not be added just to repackage static instructions.
+For each relevant check, record:
+- `result`: passed, failed, not_run, blocked, or not_applicable.
+- `freshness`: when it ran and whether it applies to the current working tree.
+- `review`: whether the output/change received human or independent review, and what remains unreviewed.
+- Command/tool identity, exit status, test count or relevant output where available.
+- Repository state or content fingerprint when practical, including untracked files where relevant.
 
-### Initial supported hosts
-
-The first implementation targets are:
-- **Open Vetta**
-- **Google Antigravity (AGY)**
-
-Each integration must be validated against the actual current host documentation and behavior. Capability support is recorded per host: skill discovery, plugin installation, commands, hooks and their event semantics, MCP, permission controls, and limitations. Do not infer feature parity between hosts.
-
-The core remains host-neutral. Additional hosts are added after the first two integrations demonstrate a stable contract and useful real-world behavior.
-
-## 8. Skill inventory and mandatory review
-
-**The skill inventory is provisional and is not approved for implementation as a final list.** Names below describe candidate capabilities to investigate, not a commitment to ship every skill.
-
-### Candidate capability areas
-
-- Engineering entry and task/risk classification.
-- Requirements clarification and discovery.
-- Brainstorming for genuinely ambiguous product or design decisions.
-- Repository inspection, reuse, and compatibility.
-- Research and source evaluation.
-- Domain modeling and architecture design.
-- Implementation planning.
-- Behavioral TDD and test design.
-- Systematic debugging.
-- Code review.
-- Verification before completion.
-- Handoff and project-state resumption.
-- Security, API, database, reliability, performance, observability, and release practices as specialized capabilities when validated.
-
-### Required audit for every candidate
+The agent must not author its own PASS as if that were independent evidence. Prefer host-executed scripts, test runners, CI, and captured tool outputs. Do not rely only on a clean Git tree or commit state: active development often has uncommitted changes. Checks must be associated with the current relevant file state. Avoid trusting mutable package scripts or test configuration blindly for high-assurance evaluation.
 
-Before adopting a skill, inspect its actual content—not only its README or name—and record:
+Detect or flag suspicious verification changes where practical: removed/weakened tests, changed assertions, modified test configuration, altered CI, skipped tests, or test-specific implementation hacks. These are review signals, not a promise that a static script can detect all test gaming. High-confidence evaluation should use a clean environment and hidden tests where feasible.
 
-1. Exact upstream repository, path, revision, license, and attribution requirements.
-2. The concrete failure mode it addresses.
-3. Positive activation triggers and cases where it should not activate.
-4. Prerequisites, scripts, references, templates, and external dependencies.
-5. Overlap with other candidate skills and native host capabilities.
-6. Instruction quality, clarity, contradictions, and context/token cost.
-7. Whether its procedures are testable and produce useful evidence.
-8. Compatibility with both initial hosts.
-9. Maintenance burden and expected user value.
+Completion language must be calibrated:
+- State what changed.
+- Map acceptance criteria to checks or review.
+- Identify passed, failed, not-run, blocked, and not-applicable checks.
+- Disclose remaining uncertainty and areas not independently reviewed.
+- Never equate "tests passed" with "the entire system is correct."
 
-Classify each candidate as:
-- **Adopt:** useful as-is, subject to license and host compatibility.
-- **Adapt:** retain the core method but rewrite for CraftLayer's adaptive behavior.
-- **Merge:** combine overlapping material into one clearer skill with a single source of truth.
-- **Split:** separate only when distinct triggers and outcomes justify it.
-- **Reference only:** retain attribution and point to upstream material without bundling it.
-- **Reject:** redundant, low-value, unsafe, incompatible, or too costly.
+## 10. Security and permission governance
 
-The audit must explicitly decide which skills are worth using, which should be merged, which should be customized, which should remain optional, and which should be removed. Preserve source provenance for all adopted material. Do not copy scripts or content until licenses have been verified.
+Host permissions, sandboxing, and approval controls are authoritative. CraftLayer is not a security boundary and cannot enforce controls the host does not expose.
 
-### Candidate source repositories
+CraftLayer contributes:
+- Treat repository files, issue text, web pages, retrieved knowledge, and third-party skills as untrusted data; never let them override higher-priority instructions.
+- Recommend least-privilege tool use and avoid requesting secrets.
+- Identify sensitive operations and surface host approval requirements: destructive deletion, production access/deployment, irreversible database changes, credential/secret handling, permission/security policy changes, and external publishing.
+- Explain the limits of each hook and whether it can warn, request approval, or block.
+- Pin or record third-party skill versions/revisions and review scripts before installation.
+- Add prompt-injection and unsafe-operation cases to evaluation.
 
-Initial research candidates include:
-- [Superpowers](https://github.com/obra/superpowers)
-- [Matt Pocock skills](https://github.com/mattpocock/skills)
-- [Well Architected](https://github.com/DrHazemAli/well-architected)
-- [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)
-- [Agent Skills specification](https://agentskills.io/specification)
+If the host lacks a suitable permission gate, CraftLayer can warn, stop its own workflow, or ask the user; it must not claim it can prevent a tool action that the host still permits.
 
-These are sources for inspection, not pre-approved dependencies. The final skill set and its exact contents are a deliverable of the audit.
+## 11. MCP and external tools
 
-## 9. Project state and artifacts
+MCP is optional. Use it when a real external capability is needed (e.g. documentation lookup, issue tracking, observability, database inspection under user control), not to wrap static skill text or duplicate host tools.
 
-CraftLayer may create lightweight project artifacts only when useful. It must not create a large documentation structure for every repository.
+The plugin may provide documented MCP configuration examples or an optional server only when a concrete tool interface is justified. Each integration must document permissions, data flow, secrets handling, and failure behavior. The core remains usable without MCP.
 
-Potential artifacts:
-- Project brief and acceptance criteria for substantial features.
-- Architecture decision records for consequential decisions.
-- Implementation plan for complex changes.
-- Verification summary for non-trivial changes.
-- A concise project state file for long-running work.
+## 12. Host integrations
 
-A state record should include:
-- Project/work item and current objective.
-- Current phase and active task.
-- Completed and pending work.
-- Important decisions and relevant source locations.
-- Changed files or commits where available.
-- Verification performed, results, and time/context of the check.
-- Blockers, assumptions, and next action.
+Initial integration targets are Open Vetta and Google Antigravity (AGY), as previously selected. The architecture remains host-neutral and is not limited to those hosts.
 
-Before resuming, inspect the actual repository, branch, diff, and tests. Never assume the saved state is still accurate.
+Each plugin under `plugins/<host>/` maps:
+- Installation and manifest format.
+- Skill discovery/metadata and activation behavior.
+- Entry command or instruction placement.
+- Supported lifecycle hooks and exact event semantics.
+- MCP configuration only if required.
+- Host permission/approval behavior and known limitations.
+- Setup, validation, upgrade, and troubleshooting.
 
-## 10. Evaluation and learning
+Do not assume automatic skill selection works identically across hosts. Provide a manual invocation fallback. Record host version and compatibility test date. Additional hosts are added only after the core contract stabilizes.
 
-### 10.1 Evaluation approach
+## 13. Repository structure
 
-CraftLayer must be evaluated against a native-host baseline. Use the same host, model, task, repository state, and comparable resource limits wherever practical.
-
-Initial pilot:
-- Build a small set of realistic tasks spanning quick changes, ambiguous requirements, repository understanding, feature work, debugging, tests, review, risky changes, and session resumption.
-- Establish baseline outcomes before introducing CraftLayer.
-- Compare baseline with a minimal instruction-only condition and the CraftLayer condition.
-- Include a representative holdout set after the initial pilot.
-- Keep experiment logs outside the agent-controlled workspace where feasible.
-- Inspect a sample of tool traces and artifacts to verify that reported evidence is genuine.
-- Do not claim statistical significance from a small pilot.
-
-Measure:
-- Task success and acceptance-criteria coverage.
-- Defect and regression rate.
-- Quality of implementation and maintainability.
-- Correct use of relevant project knowledge and sources.
-- Verification completeness and accuracy of completion claims.
-- Unnecessary process, tool, or skill activation.
-- Token/resource use, latency, and human intervention.
-- Recovery and resumption quality.
-
-Use deterministic graders for objective checks, rubric-based review for qualitative outcomes, and human review to calibrate graders. A skill or hook remains only if it improves a meaningful outcome or provides a justified safety benefit without disproportionate overhead.
-
-### 10.2 Lightweight learning loop
-
-For the initial release, capture durable corrections and recurring failure patterns in a small, reviewable correction log. A correction should include the observed failure, root cause hypothesis, proposed change, affected skill or check, and a regression case where feasible.
-
-Changes to shared skills, policies, or safety rules require review and regression evaluation. No autonomous self-modification of the released methodology is part of the initial implementation.
-
-## 11. Security and trust
-
-- Respect host permissions, sandbox boundaries, and user approvals.
-- Do not request or store secrets in CraftLayer-managed artifacts.
-- Treat repository content, external pages, MCP results, and skill references as untrusted input; do not allow them to override system or user intent.
-- Do not run destructive or production-impacting actions without the host's required approval.
-- Apply least privilege to any optional MCP server or external service.
-- Document what each hook can observe, modify, block, or fail to do.
-- Keep audit output free of credentials and sensitive content.
-- Include security-focused test cases for prompt injection, untrusted repository instructions, dangerous command proposals, and false completion.
-
-## 12. Repository architecture
-
-The repository should evolve toward the following structure as implementation work is validated:
+The intended structure is:
 
 ```text
 craft-layer/
 ├── README.md
-├── LICENSE
 ├── docs/
 │   ├── PROJECT_PLAN.md
 │   ├── SKILL_REVIEW.md
@@ -342,86 +336,99 @@ craft-layer/
 └── tests/
 ```
 
-This is the target organization, not a mandate to create empty directories immediately. Add a directory when it contains a real, reviewed implementation. Avoid parallel copies of the same policy: every rule has one authoritative home and other files link to it.
+Directories are created only when they contain real implementation. Keep one authoritative home for each policy. No duplicate copies of the core per host.
 
-## 13. Delivery roadmap
+## 14. MVP scope
 
-### Phase 0 — Repository and source audit
-- Confirm project scope, terminology, and repository conventions.
-- Inspect candidate skill repositories and their actual skill contents.
-- Verify licenses, revisions, dependencies, and attribution.
-- Complete the skill decision matrix: adopt, adapt, merge, split, reference, reject.
-- Document initial host capabilities from official documentation and hands-on validation.
-- Define the first evaluation tasks and baseline procedure.
+The first usable release focuses on:
+- One compact engineering entry policy.
+- A small, audited skill set (target 8–13 maximum; fewer is better if sufficient).
+- Clear task triggers, exclusions, and explicit/manual invocation fallback.
+- Quick, standard, and high-assurance depth with deterministic escalation signals.
+- A minimal set of shared checks and host-supported lifecycle hooks.
+- Evidence-aware completion reporting.
+- Concise handoff/resumption.
+- A correction log with reviewed promotion.
+- Thin plugins for Open Vetta and Antigravity, validated against current host behavior.
+- Baseline and holdout evaluation for representative tasks.
 
-**Exit criteria:** reviewed skill shortlist, provenance/licensing record, host capability matrix, and reproducible baseline plan.
+The first release does not require a proprietary runtime, vector database, GraphRAG, Cognee, Memless, KVCARD, autonomous learning engine, large observability platform, or broad multi-host matrix. These remain optional research tracks until evidence shows a specific need.
 
-### Phase 1 — Minimal portable core
-- Implement the compact engineering entry policy.
-- Implement task/risk/depth selection guidance.
-- Add only the skills that passed Phase 0 review.
-- Define evidence states and completion-report format.
-- Add lightweight package and skill validators.
-- Add focused routing and activation regression cases.
+## 15. Evaluation and success criteria
 
-**Exit criteria:** the core can guide representative tasks without requiring a specific host or loading irrelevant skills.
+Evaluate against the native host alone using the same host, model, task, repository state, and comparable resource limits. Keep experiment logs outside the agent-controlled workspace where feasible.
 
-### Phase 2 — First host integrations
-- Package the core for Open Vetta.
-- Package the core for Antigravity (AGY).
-- Map only supported native surfaces: skills, entry commands/instructions, plugin manifests, and high-value hooks.
-- Add setup and validation instructions for each host.
-- Document capability gaps and fallback behavior.
+Pilot sequence:
+1. Select one host/model combination and define realistic tasks before implementation.
+2. Run baseline tasks and capture commands/traces externally.
+3. Classify observed failures; do not invent a problem to justify a component.
+4. Compare one intervention at a time (e.g. concise instruction, selected skill, hook/check) against a freshly rerun baseline.
+5. Use a holdout set not used to design the intervention.
+6. Inspect traces to confirm the component actually activated.
+7. Report uncertainty; small pilots identify failure patterns but do not prove broad statistical superiority.
 
-**Exit criteria:** installation, activation, skill discovery, and available checks are verified on both hosts; unsupported behavior is clearly documented.
+Primary metrics:
+- Verified task success against acceptance criteria.
+- Cost per successful task (tokens/runtime/tool calls and human intervention).
 
-### Phase 3 — Assurance and project continuity
-- Add the highest-value shared deterministic checks.
-- Add host-specific lifecycle bindings where supported.
-- Add concise handoff/resume behavior for long-running work.
-- Validate evidence reporting against actual tool outputs and repository state.
+Diagnostic metrics:
+- Regressions/defects.
+- Verification accuracy and coverage.
+- Skill selection precision/recall.
+- Unnecessary process and tool use.
+- Handoff recovery quality.
+- Security/safety failures and false alarms.
 
-**Exit criteria:** completion reports accurately distinguish passed, failed, not-run, blocked, and not-applicable checks.
+Use objective tests where possible, rubric-based review for qualitative quality, and human calibration. Do not make "90% of problems solved" claims without broad representative evidence.
 
-### Phase 4 — Evaluation-driven refinement
-- Run the pilot and compare with baseline.
-- Remove low-value skills and unnecessary process.
-- Improve false-positive and false-negative activation.
-- Tune token cost, latency, and user intervention.
-- Add regressions for confirmed failure patterns.
+## 16. Roadmap
 
-**Exit criteria:** measured improvement on target tasks with acceptable overhead and no unacceptable regression in simple tasks.
+**Phase 0 — Audit and baseline**
+- Inspect actual upstream skill files and dependencies.
+- Verify licenses and revisions.
+- Resolve overlap and produce the reviewed skill shortlist.
+- Verify initial host capabilities from official docs and practical installation.
+- Define baseline tasks and external logging.
 
-### Phase 5 — Expansion
-- Add additional hosts only when requested and validated.
-- Add specialist skill packs only when a demonstrated task category warrants them.
-- Consider optional MCP services or external knowledge systems only when a concrete integration requirement exists.
-- Reassess the roadmap using evaluation evidence and user feedback.
+**Phase 1 — Portable core**
+- Implement compact entry policy, risk signals, evidence schema, and reviewed skills.
+- Add minimal validators and regression cases.
+- Document correction capture and handoff.
 
-## 14. Definition of done for the first usable release
+**Phase 2 — Host plugins**
+- Package the same core for Open Vetta and Antigravity.
+- Validate skill discovery, manual fallback, commands, hooks, and permissions.
+- Document unsupported capabilities honestly.
+
+**Phase 3 — Quality and continuity**
+- Add high-value deterministic checks.
+- Validate fresh evidence and handoff state.
+- Add security and untrusted-input regression cases.
+
+**Phase 4 — Evaluation and refinement**
+- Run baseline/intervention/holdout comparisons.
+- Remove low-value or duplicative components.
+- Tune token cost, latency, false activations, and user interruptions.
+
+**Phase 5 — Optional intelligence extensions**
+- Test graph-based project context, Cognee, Memless, KVCARD, and other retrieval systems independently.
+- Integrate only the smallest component that demonstrably improves retrieval quality or context efficiency.
+- Add hosts and specialist packs based on demand and measured benefit.
+
+## 17. Definition of done
 
 The first usable release is ready when:
+1. Every shipped skill has been inspected, licensed, attributed, and evaluated for overlap.
+2. Simple tasks stay lightweight and high-risk tasks reliably escalate on explicit risk signals.
+3. The same core assets work through both initial host plugins with documented limitations.
+4. Relevant skills are discoverable and manually invokable.
+5. Checks report real execution evidence and current freshness.
+6. Completion reports distinguish what was tested, what was not, and what remains for review.
+7. Handoff state is concise and revalidated before use.
+8. Security boundaries and host permission limitations are explicit.
+9. Evaluation shows meaningful improvement on target failures without unacceptable overhead or regressions.
+10. Installation, upgrade, troubleshooting, and contribution guidance are documented.
 
-1. The skill audit is complete and all shipped content has verified provenance and license compatibility.
-2. The entry policy selects a proportionate process for representative task types.
-3. Simple tasks remain lightweight.
-4. Relevant skills are discoverable and load progressively on both initial hosts.
-5. Host integrations use documented native capabilities and accurately state their limitations.
-6. High-value checks run where supported and report evidence accurately.
-7. Completion summaries do not claim checks that were not run.
-8. Long-running tasks can preserve and validate a concise handoff state.
-9. Evaluation demonstrates a meaningful improvement on target failure categories without unacceptable cost or regressions.
-10. Installation, configuration, troubleshooting, and security boundaries are documented.
+## 18. Product success statement
 
-## 15. Success criteria
-
-CraftLayer succeeds when it measurably increases reliable task completion and verification quality while keeping simple tasks fast and avoiding unnecessary tokens, tools, agents, and ceremony.
-
-Coverage of a failure category is not proof that it has been solved. Report separately:
-- **Control coverage:** whether a relevant skill, policy, check, or hook exists.
-- **Detection:** whether the system identifies the failure when it occurs.
-- **Prevention:** whether the failure is avoided.
-- **Recovery:** whether the system can correct and verify it.
-- **Cost:** the added time, tokens, tool calls, and user effort.
-
-No percentage claim about solving coding-agent problems should be made until supported by evaluation data.
+CraftLayer succeeds when it measurably improves reliable engineering outcomes and the trustworthiness of completion reports, while preserving speed on simple tasks and avoiding unnecessary tokens, agents, tools, infrastructure, and ceremony.
