@@ -66,7 +66,7 @@ The project will review—not blindly copy—useful practices from:
 
 - [Superpowers](https://github.com/obra/superpowers)
 - [Matt Pocock's skills](https://github.com/mattpocock/skills)
-- [Well Architected](https://github.com/you?tab=repositories) <!-- replace with verified upstream URL during source audit -->
+- [Well Architected](https://github.com/DrHazemAli/well-architected)
 - [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)
 - [Agent Skills specification](https://agentskills.io/)
 
