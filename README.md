@@ -1,89 +1,100 @@
 # CraftLayer
 
-**An Engineering Intelligence layer for AI coding agents.**
+**Engineering Intelligence for AI coding agents.**
 
-CraftLayer helps existing AI coding harnesses follow a more reliable software-engineering process: understand the task, use focused engineering practices, plan proportionately, implement with appropriate tests, verify outcomes with evidence, and preserve useful project context.
-
-CraftLayer is designed to extend the host—not replace it. It provides portable engineering guidance, carefully selected skills, lightweight quality checks, and host-specific integration packages while relying on the host for its native agent runtime, orchestration, tools, permissions, and execution environment.
+CraftLayer is a portable engineering layer that helps existing AI coding agents work with better software-engineering discipline: understand the task, inspect the codebase, choose the right practices, implement proportionately, verify with evidence, and preserve useful context.
 
 > You define the outcome. CraftLayer guides the engineering process. Evidence makes completion inspectable.
 
-## What CraftLayer is
+## Why CraftLayer
 
-CraftLayer is a cross-host plugin / extension toolkit that adds an engineering methodology to AI coding agents.
+AI coding harnesses already provide agent runtimes, orchestration, tools, subagents, terminals, workspaces, and often skills or hooks. The gap CraftLayer targets is the engineering judgment that determines **which practices are appropriate, when they should be used, and what evidence is needed before calling work complete**.
 
-It aims to improve recurring weak points in agent-assisted development:
+CraftLayer adds a compact engineering entry policy, a reviewed set of task-triggered skills, lightweight checks, and host-specific plugin packages.
 
-- Requirements are underspecified or misunderstood.
-- Agents start coding before exploring the relevant codebase.
-- Architectural choices are made without checking project constraints.
-- Existing project conventions and documentation are overlooked.
-- Large tasks are poorly decomposed or dependencies are missed.
-- Tests are absent, insufficient, or unrelated to acceptance criteria.
-- Agents report success without showing what was actually verified.
-- Debugging becomes trial-and-error instead of a disciplined investigation.
-- Important decisions and handoff context disappear between sessions.
+## What it helps with
 
-CraftLayer does not promise to eliminate these failures. Its value must be demonstrated through practical use and evaluation.
+- Clarifying consequential requirements before implementation.
+- Exploring and reusing existing code, interfaces, dependencies, and conventions.
+- Choosing proportionate architecture and planning.
+- Applying disciplined testing and root-cause debugging.
+- Reviewing changes against requirements and engineering quality.
+- Reporting what was actually verified—and what was not.
+- Preserving concise handoff state across sessions.
+- Capturing corrections as candidates for reviewed, reusable improvements.
 
-## Design principles
+## How it fits
 
-- **Native-first:** use the host's existing agent runtime, orchestration, subagents, tools, MCP support, hooks, and workspace features where available.
-- **Portable core:** keep engineering guidance and reusable assets independent of any single coding harness.
-- **Focused skills:** prefer a small set of high-value, task-triggered skills over a large library of always-loaded instructions.
-- **Evidence over claims:** distinguish what was run, what passed, what was not checked, and what still needs human review.
-- **Adaptive depth:** scale discovery, planning, testing, and review to task scope and risk.
-- **Human control:** never imply that a plugin can override host permissions or authorize actions the host disallows.
-- **Measured improvement:** retain components only when they solve a demonstrated problem without disproportionate cost.
+CraftLayer extends the host; it does not replace it.
 
-## Project status
+- **CraftLayer core:** engineering methodology, routing policy, skills, evidence formats, shared checks, and correction workflow.
+- **Host plugin:** maps the same core to the host's manifests, skill discovery, commands, hooks, and optional MCP configuration.
+- **Host runtime:** remains responsible for agent execution, native orchestration, tools, permissions, sandboxing, and approvals.
 
-CraftLayer is in the **design and validation stage**. The skill inventory is intentionally provisional. Candidate skills and source projects are research inputs—not an approved final bundle. Each candidate must be inspected, compared, tested for overlap, and either adopted, adapted, merged, or rejected before implementation.
+One shared core lives in the repository. Host-specific packaging lives under `plugins/`; the core is not copied or reimplemented per host.
 
-See [the complete project plan](docs/PROJECT_PLAN.md) for scope, architecture, workflows, implementation phases, and acceptance criteria.
+## Adaptive by design
 
-## Repository structure
+CraftLayer uses a proportionate quick, standard, or high-assurance path. Small reversible changes stay lightweight. Changes involving authentication, authorization, secrets, migrations, production, destructive operations, or other high-impact areas receive stronger discovery, review, and verification guidance.
 
-```text
-craft-layer/
-├── README.md
-├── docs/
-│   ├── PROJECT_PLAN.md
-│   └── SKILL_REVIEW.md
-├── core/                 # Host-neutral engineering guidance and shared logic
-├── skills/               # Curated, task-triggered engineering skills
-├── hooks/                # Optional deterministic checks; host support varies
-├── plugins/              # Host-specific packaging and integration
-├── scripts/              # Setup, validation, and maintenance utilities
-└── evals/                # Small, reproducible quality checks and fixtures
-```
+CraftLayer does not claim to override host permissions. Native approval and sandbox controls remain authoritative.
 
-The implementation directories are planned structure, not a claim that those components already exist.
+## Skills and source projects
 
-## Candidate source material
+The skill inventory is **provisional**. No final bundle is approved until the actual upstream skill files, supporting scripts, licenses, overlap, host compatibility, and context cost have been reviewed.
 
-The project will review—not blindly copy—useful practices from:
-
+Candidate sources:
 - [Superpowers](https://github.com/obra/superpowers)
-- [Matt Pocock's skills](https://github.com/mattpocock/skills)
+- [Matt Pocock Skills](https://github.com/mattpocock/skills)
 - [Well Architected](https://github.com/DrHazemAli/well-architected)
 - [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)
 - [Agent Skills specification](https://agentskills.io/)
 
-Exact upstream repositories, licenses, versions, and individual skill contents must be verified in the skill audit before any code or content is imported.
+CraftLayer will adopt, adapt, merge, split, reference, or reject individual skills based on their actual content and value—not their names or popularity.
 
-## Planned integrations
+## Project intelligence and retrieval
 
-The shared core is intended to be host-neutral. Each supported host will receive a small package under `plugins/` that maps the shared assets to that host's actual conventions—for example skill discovery, plugin manifests, commands, hooks, and MCP configuration. A host integration must not assume that every host exposes the same capabilities.
+CraftLayer distinguishes live codebase inspection, procedural skills, reference knowledge, and persistent engineering memory. Graph-based project context and systems such as Cognee, Memless, and KVCARD are optional research candidates, not required MVP dependencies. They will be integrated only if evaluation demonstrates a concrete improvement over host-native search and lightweight project state.
 
-## Non-goals
+## Current status
 
-CraftLayer is not intended to become a new coding harness, agent runtime, general-purpose orchestrator, vector database, GraphRAG platform, project wiki service, or replacement for CI. It will not duplicate native host features without evidence that an integration gap requires it.
+**Design and validation.** The product blueprint and skill-review process are documented; implementation and the final skill bundle are not yet complete.
 
-## Contributing and development
+- [Complete Product Blueprint](docs/PROJECT_PLAN.md)
+- [Skill Review Register](docs/SKILL_REVIEW.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Host Compatibility](docs/HOST_COMPATIBILITY.md)
 
-Implementation has not started. Before adding a skill or automation, document the failure it addresses, its trigger, expected behavior, host compatibility, token/runtime cost, and how it can be checked. Avoid adding speculative components.
+## Repository layout
+
+```text
+craft-layer/
+├── docs/       # Product, architecture, host, and skill decisions
+├── core/       # Shared host-neutral methodology and schemas
+├── skills/     # Audited, task-triggered engineering skills
+├── hooks/      # Optional shared checks and host lifecycle bindings
+├── plugins/    # Thin host-specific packages
+├── scripts/    # Setup and validation utilities
+├── evals/      # Baselines, fixtures, rubrics, and regression cases
+└── tests/      # Automated tests for CraftLayer itself
+```
+
+This is the intended structure. Directories are added when they contain reviewed implementation; the diagram does not imply that all components are already built.
+
+## Design principles
+
+- **Native-first:** use host capabilities rather than rebuilding them.
+- **One core, thin plugins:** share methodology; isolate host-specific packaging.
+- **Focused skills:** load only what the task needs.
+- **Evidence over claims:** report checks accurately and disclose gaps.
+- **Adaptive depth:** scale process to scope, uncertainty, and risk.
+- **Human authority:** respect host permissions and user approval.
+- **Evaluation before expansion:** retain only components with demonstrated value.
+
+## Contributing
+
+Before adding a skill, hook, integration, or retrieval dependency, document the failure mode it addresses, its trigger, expected behavior, host support, license/provenance, context and runtime cost, and how its value will be evaluated. Avoid speculative infrastructure and duplicated policy.
 
 ## License
 
-License: **TBD**. No upstream skill or source code should be copied until its license and attribution requirements have been checked.
+Project license: **TBD**. No third-party skill, script, or source content is bundled until its license and attribution requirements are verified.
