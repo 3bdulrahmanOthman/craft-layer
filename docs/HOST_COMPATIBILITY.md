@@ -2,7 +2,7 @@
 
 **Purpose:** document how CraftLayer reaches lifecycle events in each target AI coding host. The source review is not a substitute for runtime validation.
 
-**Reviewed:** 2026-12-26. Hook APIs and product surfaces change frequently; every integration issue must pin the exact host version/build and test actual behavior.
+**Reviewed:** 2026-12-27. Hook APIs and product surfaces change frequently; every integration issue must pin the exact host version/build and test actual behavior.
 
 ## 1. Integration strategy
 
@@ -48,6 +48,26 @@ This is a documentation/source audit, not an end-to-end CraftLayer test. "Docume
 | **Qoder** | Qoder CLI and IDE/JetBrains documentation describe prompt, pre/post tool, permission, session, subagent, and stop-related Hooks. | PreToolUse can block; Stop can ask the Agent to continue. | In the CLI docs, a timed-out Hook is treated as allow; other unexpected non-blocking errors also let the Agent continue. IDE/CLI behavior must be tested separately. |
 | **Antigravity (AGY)** | Hooks include SessionStart, PreToolUse, PostToolUse, PreInvocation, PostInvocation, and Stop. Tool matchers are supported for pre/post tool events. | Valid JSON decisions can deny a tool or keep/stop the loop. | User/workspace hook execution failures, non-zero exit, timeout, or invalid output fail open. Organization-required PreToolUse hooks are documented as fail-closed. |
 | **Open Vetta** | Plugin API source documents lifecycle hooks including prompt, tool, permission, compaction, subagent, stop, and session events. | `required: true` on supported PreToolUse handlers can fail closed in the documented API version. | Source-audited against a pinned repository snapshot; this is not runtime validation. Default hooks are fail-open on failures/timeouts, with API/version- and desktop-specific timeout behavior. Plugin API is not a substitute for the host's permission sandbox. |
+
+## 3.1 First host for the Phase 0 smoke test
+
+**Provisional selection: Codex CLI on Windows.** This is only the first three-task instrumentation target, not a claim that Codex is the final preferred host or that every Codex path is covered.
+
+Reasons:
+- OpenAI's current plan documentation lists Codex CLI among the clients that can sign in with a ChatGPT account and states that Codex is included on Free, with plan-dependent usage limits. This is a plausible no-new-subscription path, not a guarantee that the available allowance supports a 30-task baseline.
+- The local Hook API documents SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, SubagentStart/SubagentStop, and Stop.
+- PreToolUse has a documented deny response for supported local tools. Stop can request continuation using the event-specific output contract.
+- Codex documents Windows-specific command overrides through `commandWindows` in hooks.json.
+- The environment used for this project is Windows, so the first test can exercise the actual local platform.
+
+The exact model is intentionally **not frozen**. Record the host-reported `model` slug for every run. Before the 30-task baseline, verify that the model/version and usage budget can remain consistent. Check current allowance in Codex `/status` or ChatGPT Settings → Usage; usage is task/model dependent.
+
+The CraftLayer probe and reproducible setup are:
+- [Hook audit and first-host selection](phase-0/HOOK_AUDIT_AND_FIRST_HOST.md)
+- [Codex Hook smoke-test protocol](phase-0/CODEX_HOOK_SMOKE_TEST.md)
+- [Privacy-minimizing probe script](../scripts/phase0/codex_hook_probe.py)
+
+Source review is not runtime validation. The first smoke test must verify trusted hook registration, observed lifecycle events, actual pre-execution denial, timeout/crash/malformed-output behavior, and uncovered tool paths. Ordinary local command-hook failures are not assumed to fail closed.
 
 ## 4. Source references
 
