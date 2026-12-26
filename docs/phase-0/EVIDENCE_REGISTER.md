@@ -1,0 +1,60 @@
+# Phase 0 — Evidence Register
+
+**Last updated:** 2026-12-26  
+**Purpose:** Keep current facts, vendor/documentation claims, hypotheses, unknowns, and decisions separate. A source being documented is not the same as behavior being reproduced in a live host.
+
+## Status vocabulary
+- **Verified in source/docs:** the cited source explicitly defines or describes the capability. Runtime behavior may still need reproduction.
+- **Observed in repository source:** the current implementation/configuration was inspected at a pinned repository revision.
+- **Hypothesis:** plausible product/design inference that still requires evaluation.
+- **Pending runtime test:** cannot be accepted as an operational guarantee until exercised in a live environment.
+- **Decision:** explicit CraftLayer design decision supported by evidence and the stated boundary.
+
+## Evidence entries
+
+| ID | Claim / observation | Evidence | Status / confidence | Decision impact / next action |
+|---|---|---|---|---|
+| E-001 | CraftLayer is a host-neutral engineering methodology layer; the native host owns runtime/orchestration/tools/permissions. | [Project Plan](../PROJECT_PLAN.md), [Architecture](../ARCHITECTURE.md) | Decision / high | Retain one shared core and thin host plugins. No competing runtime. |
+| E-002 | Cognee has a structural code-graph pipeline and code-oriented navigation/impact operations. | [Cognee Antigravity codebase skill](https://github.com/topoteretes/cognee-integrations/blob/619afff850d832121d65a5d7532c6bcbe4b7b5e4/integrations/antigravity/skills/codebase/SKILL.md) | Observed in repository source / high for documented interface | Evaluate as leading structural Project Intelligence candidate; test parser coverage and graph quality locally. |
+| E-003 | Cognee's AGY integration describes structural code-graph indexing as deterministic and as requiring no LLM/embedding calls. | Same pinned codebase skill | Vendor/integration claim / medium until reproduced | Test structural-only indexing, cost, repeatability, and supported languages before relying on zero-inference cost. |
+| E-004 | Structural code graph and conceptual/semantic retrieval are separate lanes; code facts need vector indexing or document ingestion to become searchable in the semantic lane. | Same pinned codebase skill | Observed in repository source / high | Do not claim code graph alone answers broad conceptual project questions. Measure each lane separately. |
+| E-005 | AGY Cognee code graph can reflect local working-tree changes when the server shares the filesystem; a remote/cloud graph reflects the last pushed commit. | Same pinned codebase skill | Observed in repository source / high | Retrieval results must carry source freshness (local tree vs pushed revision); verify important facts in files. |
+| E-006 | Current Cognee AGY integration includes codebase and memory skills and hooks for bootstrap, recall, prompt capture, PostToolUse capture, and Stop-time sync. | [Pinned Cognee AGY hooks](https://github.com/topoteretes/cognee-integrations/blob/619afff850d832121d65a5d7532c6bcbe4b7b5e4/integrations/antigravity/hooks.json), [AGY integration README](https://github.com/topoteretes/cognee-integrations/blob/619afff850d832121d65a5d7532c6bcbe4b7b5e4/integrations/antigravity/README.md) | Observed in repository source / high | CraftLayer AGY package must avoid duplicate Cognee capture/recall hooks and duplicate server startup. Validate coexistence. |
+| E-007 | Cognee's session improve path can distill stored session Q&A/traces and feedback into graph memory. | [Cognee data flows](https://docs.cognee.ai/core-concepts/data-flows), [Pinned AGY store-to-session script](https://github.com/topoteretes/cognee-integrations/blob/619afff850d832121d65a5d7532c6bcbe4b7b5e4/integrations/antigravity/scripts/store-to-session.py) | Verified in docs/source / high for the feature | This is memory learning, not approved autonomous editing of CraftLayer's Skills/Policies. Keep shared promotion reviewed and regression-tested. |
+| E-008 | Cognee AGY integration has shared-agent-memory settings that can enable cross-host recall; project/dataset boundaries remain separate concerns. | [Pinned AGY integration README](https://github.com/topoteretes/cognee-integrations/blob/619afff850d832121d65a5d7532c6bcbe4b7b5e4/integrations/antigravity/README.md), [Memory skill](https://github.com/topoteretes/cognee-integrations/blob/619afff850d832121d65a5d7532c6bcbe4b7b5e4/integrations/antigravity/skills/memory/SKILL.md) | Observed in repository source / high | Test user/project/session isolation and leakage; choose explicit settings and opt-in boundaries. |
+| E-009 | Cognee security docs describe per-user/per-dataset backend access control as the default; disabling it creates shared single-user storage and affects API authentication. | [Cognee security](https://docs.cognee.ai/setup-configuration/security) | Verified in docs / high | Never turn off access control for a shared or remote deployment. Test configuration and auth. |
+| E-010 | Cognee filtering/sanitization has known limits; its AGY integration documents deny-listed paths and credential patterns but cannot prove all indirect secret reads are blocked. | [Pinned capture policy](https://github.com/topoteretes/cognee-integrations/blob/619afff850d832121d65a5d7532c6bcbe4b7b5e4/integrations/antigravity/scripts/_capture_policy.py) | Observed in source / high | Use explicit capture allowlists and least privilege; treat redaction as defense-in-depth, not a guarantee. |
+| E-011 | Open Vetta plugin manifests support prompt paths, Skill paths, plugin MCP contributions, and hidden/internal skill presentation. | [Pinned manifest docs](https://github.com/openvetta/open-vetta/blob/726b4c645ea71fcb0053c6b3b6ecde0006640dd2/docs/plugin/manifest.md) | Verified in official docs/source / high | Thin CraftLayer plugin can use native plugin contracts. Build a minimal spike to confirm installed build compatibility. |
+| E-012 | Open Vetta aggregates plugin MCP servers with global and project MCP sources and lifecycle-manages plugin contributions. | [Pinned MCP docs](https://github.com/openvetta/open-vetta/blob/726b4c645ea71fcb0053c6b3b6ecde0006640dd2/docs/plugin/mcp.md) | Verified in official docs / high | Cognee MCP may be contributed by a CraftLayer plugin if approved; this alone does not provide automatic session capture. |
+| E-013 | Open Vetta hooks default to fail-open after exception/timeout/invalid results; PreToolUse required:true can fail-closed when supported by Plugin API ^2.18.0. | [Pinned lifecycle hook docs](https://github.com/openvetta/open-vetta/blob/726b4c645ea71fcb0053c6b3b6ecde0006640dd2/docs/plugin/conversation-and-agent.md) | Verified in official docs / high | Distinguish advisory checks from required narrow pre-tool gates. Test all failure cases. |
+| E-014 | Open Vetta plugin permissions are API capability/consent gates, not a sandbox; plugins share the renderer realm. | [Pinned permission docs](https://github.com/openvetta/open-vetta/blob/726b4c645ea71fcb0053c6b3b6ecde0006640dd2/docs/plugin/permissions.md) | Verified in official docs / high | Minimize permissions and bundled code; rely on host/OS sandbox and approvals. |
+| E-015 | Open Vetta current manifest no longer accepts plugin-provided agent/team presets as active features; roles should be expressed as skills/guidance and native host collaboration used. | [Pinned manifest docs](https://github.com/openvetta/open-vetta/blob/726b4c645ea71fcb0053c6b3b6ecde0006640dd2/docs/plugin/manifest.md) | Verified in official docs / high | Do not define fixed CraftLayer agent instances in the plugin. |
+| E-016 | AGY supports plugin packages containing Skills, Rules, MCP, agents/subagents, and lifecycle hooks; hook failures are not hard guarantees because documented behavior is fail-open. | [AGY build plugins](https://antigravity.google/docs/build-plugins/), [AGY Hooks](https://antigravity.google/docs/hooks/) | Verified in official docs / high | Use host-native plugin, but runtime test hook payloads/order and Cognee coexistence. |
+| E-017 | Superpowers/Matt/Well Architected/Compound sample skills provide complementary material for requirements discovery, planning, TDD, debugging, review, verification, architecture, and learning. | [Skill Review Register](../SKILL_REVIEW.md), [Initial Findings](INITIAL_FINDINGS.md) | Partial source sampling / medium | Complete full-file and supporting-asset audit before any adoption. |
+| E-018 | Selected source repositories currently contain MIT licenses (Cognee core is Apache-2.0); file-level content and bundled dependencies still need review. | Repository LICENSE files inspected at source snapshots recorded in [Initial Findings](INITIAL_FINDINGS.md) | Observed in repository source / high | Preserve notices and inspect every redistributed script/reference. Do not copy whole repositories by assumption. |
+| E-019 | A 30-task pilot is useful for uncovering failure patterns, not sufficient evidence for a broad superiority claim. | [Baseline Evaluation Protocol](BASELINE_EVALUATION_PROTOCOL.md) | Evaluation-design decision / high | Report counts/uncertainty; later use fresh alternating comparisons and holdout cases. |
+| E-020 | A free/no-subscription baseline environment is not yet fixed. | Open project constraints; [Issue #6](../../issues/6) | Pending | Choose host/model/hardware and resource ceilings before baseline and trace runs. |
+| E-021 | The actual 30-task native baseline and three-run trace smoke test have not been executed. | [Issues #8 and #9](../../issues/8) | Pending runtime experiment | Do not report a baseline result; run only after environment and corpus are frozen. |
+| E-022 | Neither a CraftLayer Open Vetta nor AGY plugin has been installed and tested from this repository. | [Host Compatibility](../HOST_COMPATIBILITY.md) | Pending runtime experiment | Source review is not live validation. Complete minimal plugin spikes before implementation assumptions harden. |
+| E-023 | Cognee is the highest-priority Project Intelligence candidate, not yet an approved dependency. | Synthesis of E-002 through E-010 | Hypothesis / medium-high | Complete language, freshness, isolation, provider-cost, privacy, and host integration tests. |
+| E-024 | CraftLayer should retain methodology, skill routing, risk policy, traceability, assurance, and evaluation even if Cognee is adopted. | Product boundary in [Architecture](../ARCHITECTURE.md) and Cognee capability matrix in [Initial Findings](INITIAL_FINDINGS.md) | Decision / high | Avoid duplicating code graph, retrieval, and session memory, while retaining engineering-intelligence responsibilities. |
+
+## Decisions currently safe to carry forward
+1. Keep one host-neutral CraftLayer core and thin host plugins.
+2. Treat Cognee as the leading Project Intelligence candidate and investigate it before other graph/memory products.
+3. Do not build a proprietary graph DB, vector DB, RAG pipeline, or session-memory engine during Phase 0.
+4. Do not duplicate Cognee's AGY capture/recall hooks.
+5. Keep CraftLayer methodology, risk, assurance, and evaluation independent of the chosen memory provider.
+6. Treat code graph results as navigation evidence; verify important claims against live source files.
+7. Do not rely on normal fail-open hooks as security enforcement.
+8. Do not approve any upstream skill for bundling until the complete audit and license review is complete.
+
+## Open evidence gaps
+- Cognee structural parser/language coverage and graph accuracy on representative repositories.
+- Cognee local setup requirements and the exact model/embedding requirements of each operation.
+- Cognee dataset/user/project/session isolation and redaction tests.
+- Cognee cross-host shared-memory behavior and AGY plugin hook ordering.
+- Open Vetta and AGY minimal package installation and real hook payload tests.
+- Full skill/script/reference/dependency audit and coexistence behavior.
+- Free host/model feasibility and a working external trace recorder.
+- Thirty-task baseline and developer interviews.
