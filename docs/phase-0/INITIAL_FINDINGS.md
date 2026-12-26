@@ -141,7 +141,7 @@ These are source-content hashes (Git blob SHAs), not release approvals:
 
 - Superpowers: `brainstorming` `742286abdee17f63de7dde95b3e665ab0ebea124`; `writing-plans` `28c09bbf30026af83b23a6f51749f6cbbe65b7df`; `test-driven-development` `46838cc9e893c06259e3bdad0fc2425b36242f15`; `systematic-debugging` `49ac00f03e8d6cd4e5bcc231baab562530e0841d`; `verification-before-completion` `7d45333cc4a49c57a80df6c1fe2fa777a207afbc`; `requesting-code-review` `be75605981baf26ef0b1d450129894c8fbb92c52`.
 - Matt: `diagnosing-bugs` `d039541ddd1c46e6ddbd662fe99d49b686fc5e12`; `tdd` `2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd`; `code-review` `fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5`; `domain-modeling` `bf06c98006c3f43b739b7ae0a16f7a427e789392`; `codebase-design` `3f63c8146dd2604b419c929e9876b90c30d410e9`; `research` `ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc`.
-- Well Architected: `requirements-clarification` `2f42c104e1d1ee? see source register`; `reuse-and-compatibility` `81d9bf762e1e1dc1cedb87ea319fb7f662647b1f`; `checked-plan` `2d80215679ffb05c3b5ff45e2b0ad20589c03bd3`; `test-architecture` `abd35ef15f0f974b90db1bb0250729a818767bbe`.
+- Well Architected: `requirements-clarification` `2f42c104d694386807b2f625c6f9b91921c0ccdd`; `reuse-and-compatibility` `81d9bf762e1e1dc1cedb87ea319fb7f662647b1f`; `checked-plan` `2d80215679ffb05c3b5ff45e2b0ad20589c03bd3`; `test-architecture` `abd35ef15f0f974b90db1bb0250729a818767bbe`.
 - Compound: `ce-compound` `b6ef078c4addc7ecadf51c8dff9c3b227b6f3c66`; `ce-retro` `481464310b2cfff03f4f7c3bbf85eee3041e67b9`.
 
 The requirements-clarification blob SHA must be confirmed from the live source register before pinning it in any shipped manifest.
