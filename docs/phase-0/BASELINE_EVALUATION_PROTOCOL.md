@@ -139,7 +139,8 @@ If access to a real project fixture is unavailable, label that task as a designe
 - User corrections and clarification burden.
 - Unnecessary planning, research, agent delegation, or tool calls on simple tasks.
 - Time-to-accepted-result.
-- Skill activation precision/recall (only when activation can be traced).\n- Hook event coverage, missed-event rate, fail-open/fail-closed rate, false blocks, false allows, and enforcement reliability by host/tool/surface.
+- Skill activation precision/recall (only when activation can be traced).
+- Hook event coverage, missed-event rate, fail-open/fail-closed rate, false blocks, false allows, and enforcement reliability by host/tool/surface.
 - Recovery/handoff success.
 - Retrieval relevance and rediscovery effort where Project Intelligence is being evaluated.
 
@@ -163,7 +164,9 @@ Each run should record, where available:
 - Host name/build, model name/version, settings, quotas, tool permissions.
 - Starting repository commit, branch, dirty state, untracked files, and fixture identity.
 - Exact task prompt and acceptance criteria version.
-- Tool/command trace, event timestamps, tool outputs, exit codes, subagent/delegation events.\n- Hook evidence where available: event fired/skipped, host/runtime surface, matcher, hook trust/version, Engine decision, host-applied decision, proven pre-execution block or completion continuation, timeout/crash/invalid-output behavior, and handler latency.\n- Distinguish a Hook callback firing from the host actually applying its decision; record unsupported or unavailable events rather than inferring them.
+- Tool/command trace, event timestamps, tool outputs, exit codes, subagent/delegation events.
+- Hook evidence where available: event fired/skipped, host/runtime surface, matcher, hook trust/version, Engine decision, host-applied decision, proven pre-execution block or completion continuation, timeout/crash/invalid-output behavior, and handler latency.
+- Distinguish a Hook callback firing from the host actually applying its decision; record unsupported or unavailable events rather than inferring them.
 - Changed files and final diff.
 - Verification commands, raw outputs, counts, result states, and time run.
 - Token/input/output usage, model calls, wall-clock duration, compute/API costs if available.
