@@ -2,88 +2,130 @@
 
 ## 1. Architectural rule
 
-**One portable core; thin host plugins.** CraftLayer supplies engineering judgment and reusable practices. The host supplies the agent runtime and executes work.
+**One host-neutral Engineering Intelligence core; MCP is the first delivery interface; native plugins come later.**
+
+CraftLayer guides engineering judgment and exposes reusable capabilities. The coding host remains the agent runtime and executes the work.
 
 ## 2. Responsibility boundaries
 
-| Concern | CraftLayer | Host |
-|---|---|---|
-| Engineering methodology | Owns | Consumes |
-| Skill content and routing guidance | Owns | Discovers/loads |
-| Agent loop and model calls | No | Owns |
-| Orchestration/subagents/parallel runtime | No competing implementation | Owns |
-| Tool execution, terminal, filesystem, Git | No runtime replacement | Owns |
-| Permissions, sandbox, approval UI | Advises and maps | Enforces |
-| Host manifests and lifecycle mapping | Plugin package | Defines contract |
-| Evidence schema and shared checks | Owns portable parts | Runs through supported lifecycle |
-| Project retrieval/index | Uses native or optional external service | May provide native features |
+| Concern | CraftLayer | MCP server | Host runtime | Later native plugin |
+|---|---|---|---|---|
+| Engineering methodology and task/risk policy | Owns | Exposes | Consumes | Reuses |
+| Reviewed engineering procedures | Owns | Serves as resources/guidance | Model applies | May install native Skills |
+| Agent loop and model calls | No | No | Owns | No |
+| Orchestration/subagents/parallel runtime | Advises only | No | Owns | Maps only when useful |
+| Tools, terminal, filesystem, Git execution | Shared schemas/checks only | No general shell proxy | Owns | May bind hooks |
+| Project-intelligence provider interface | Owns | Exposes selected queries | Supplies local workspace context | Optional UI/setup |
+| Evidence schema and state capture | Owns | Records and returns structured data | Supplies actual tool outputs | May invoke on lifecycle events |
+| Permissions, sandbox, approvals | Advises | Does not enforce host policy | Enforces | Maps native capability |
+| Session/tool lifecycle observation | Defines event contract | Cannot observe events by itself | Emits events where available | Binds hooks later |
+| Installation and native UX | Docs/contracts | MCP configuration | Connects as client | Owns host package UX |
 
-## 3. Layers
+## 3. Architecture layers
 
-### Shared core
-- `core/entry`: compact task entry and routing contract.
-- `core/policies`: adaptive depth, risk escalation, untrusted-input, evidence and handoff policies.
-- `core/checks`: deterministic validations that do not depend on a host runtime.
-- `core/schemas`: evidence, handoff, skill metadata, and correction records.
+### Shared Core
 
-### Engineering Intelligence
-A methodology layer within the core, not an independent agent or orchestrator. It interprets task signals and selects the appropriate skills, checks, and host capabilities. It should stay compact and explain why a procedure is relevant.
+Host-independent source of truth for:
+- Engineering Entry and task classification.
+- Adaptive depth and stable risk-escalation policy.
+- Skill metadata, selection guidance, and reviewed procedures.
+- Requirement/evidence/handoff/correction schemas.
+- Portable deterministic validators that do not require host interception.
+- Provider interfaces for optional Project Intelligence systems such as Cognee.
 
-### Skills
-Task-triggered procedural units. Skills contain how to perform a bounded engineering activity. They do not become a dumping ground for all documentation, project memory, or tool runtime.
+The core is not an Agent Runtime, scheduler, workflow engine, or independent orchestrator. It returns guidance and structured decisions for the host agent to use.
 
-### Workflows
-Small compositions of skills only when the combined sequence is reused and materially clearer. They do not duplicate instructions or schedule agents. Host-native orchestration performs execution.
+### MCP Server — First Delivery Surface
 
-### Hooks and checks
-Shared checks are deterministic scripts. Host plugin hooks bind those checks to lifecycle events where supported. A hook's ability to warn, ask, block, or fail open/closed must be documented for each host and event.
+A small MCP server exposes the core to compatible hosts.
 
-### Plugins
-Each `plugins/<host>/` package maps shared assets to that host's real format. It may include manifests, commands, skill discovery mapping, hook configuration, and optional MCP configuration. It must not fork the core.
+Initial candidate capability surface:
+1. `assess_task` — classify request signals and return proportionate engineering depth, risks, and next actions.
+2. `get_guidance` — retrieve the most relevant reviewed procedure and its triggers, exclusions, and expected outputs.
+3. `query_project_context` — query native/optional project-intelligence providers when configured, with source provenance and freshness.
+4. `record_evidence` — validate and persist structured verification records, while distinguishing agent claims from independently captured tool output.
+5. `save_handoff` / `record_correction` — preserve useful continuation state and user corrections for later review.
+
+The final tool list and schemas are Phase 0/Phase 1 decisions; do not ship a large tool catalog simply because MCP allows it. Resources and prompts may expose approved skill text, schemas, and explicit workflows when the client supports them.
+
+### MCP does not replace native integration
+
+MCP is a common tool/context interface; it does not control the host's model loop. A host may expose the tools but the model may not call them for every task. MCP alone cannot:
+- Automatically route every user request through CraftLayer.
+- Observe every prompt, terminal command, file edit, or tool result.
+- Install native Agent Skills or register slash commands in a uniform way.
+- Enforce approvals, sandbox rules, or permissions.
+- Provide one consistent UX across all hosts.
+
+Use clear server instructions, concise tool descriptions, resources, and explicit prompts as the MCP-first activation path. Do not describe this as guaranteed or deterministic. Later native plugins can add always-available entry points, skill installation, lifecycle hooks, and managed setup where a host supports them.
+
+### Transport and workspace safety
+
+- Begin with local STDIO so the server runs beside the active repository and can use an explicitly configured workspace root.
+- Add Streamable HTTP only when a real remote/shared use case justifies authentication, tenant isolation, authorization, privacy, retention, and operational cost.
+- Do not depend on deprecated MCP Roots for workspace discovery; bind a configured workspace explicitly and pass only constrained identifiers/paths.
+- Do not trust arbitrary paths supplied in model-controlled tool arguments. Enforce configured-root containment and defend against traversal and symlink escapes.
+- Send protocol messages only to stdout for STDIO; send diagnostics to stderr.
+- Treat every repository file, remote page, MCP response, skill, and retrieved document as untrusted input. MCP is not a sandbox.
+
+### Project Intelligence provider
+
+Cognee is the leading optional Project Intelligence candidate under Phase 0 review. CraftLayer should own a narrow provider interface, not a second graph/RAG/session-memory system. If Cognee is approved, the MCP server calls one explicitly chosen SDK/API/MCP path. Preserve provenance, project isolation, freshness, opt-in, deletion, and no-provider fallback to host-native repository search. Avoid proxying Cognee MCP through CraftLayer MCP unless the compatibility/evaluation case justifies it.
+
+### Later native plugins
+
+Native packages live only under `plugins/<host>/`. They may:
+- Install/reference the shared skills.
+- Add host-specific entry commands or rules.
+- Bind selected shared checks to lifecycle events.
+- Configure the CraftLayer MCP server.
+- Explain and test host-specific permissions and failure behavior.
+
+Plugins are optional shells around one core, not separate implementations of Engineering Intelligence.
 
 ## 4. Task flow
 
-1. Receive the requested outcome.
-2. Identify task type, scope, uncertainty, and stable risk signals.
-3. Inspect only relevant repository context.
-4. Select the minimum relevant skill(s) and host-native tools.
-5. Plan only when task size/dependencies justify it.
-6. Execute through the host's native agent and orchestration facilities.
-7. Run relevant checks and inspect the actual diff.
-8. Produce an evidence-calibrated completion summary.
-9. Save concise handoff state when useful.
-10. Capture corrections as candidates, not automatic global rules.
+1. Host agent receives the user's request.
+2. CraftLayer is invoked through MCP when the agent or user selects the relevant tool/prompt.
+3. `assess_task` returns scope/risk/depth guidance.
+4. `get_guidance` returns only the relevant procedure.
+5. Host agent explores and executes using native tools and orchestration.
+6. It supplies relevant actual tool outputs/check results to evidence tools; the server validates format and provenance where possible.
+7. CraftLayer returns an evidence-calibrated completion/handoff structure.
+8. Corrections are captured as candidates, not automatically promoted shared rules.
 
-## 5. Context and knowledge model
+This flow is recommended, not guaranteed to occur for every interaction until a host-native lifecycle integration exists.
+
+## 5. Knowledge model
 
 Keep distinct:
-- **Procedural knowledge:** skills.
-- **Project facts:** source code, tests, manifests, project-local docs.
-- **Reference knowledge:** focused external/curated documents.
-- **Persistent engineering memory:** decisions, dependencies, incidents, corrections, task state.
-- **Code graph:** structural relationships among files, symbols, modules, tests, and dependencies.
+- **Procedural knowledge:** reviewed skills/procedures.
+- **Project facts:** live source code, tests, manifests, project-local docs.
+- **Reference knowledge:** focused authoritative technical references.
+- **Persistent engineering memory:** decisions, incidents, fixes, corrections, and task state.
+- **Code graph:** structural relations among files, symbols, modules, tests, and dependencies.
 
-Native host indexing/search is preferred when sufficient. Graph retrieval, Cognee, Memless, KVCARD, vector search, or a database are optional replaceable providers—not core dependencies. Their adoption requires an evaluation showing better relevance, lower context cost, or reduced rediscovery than simpler search and concise state.
+Native host indexing/search is preferred when sufficient. Cognee or another provider is optional and replaceable. Important claims from memory or graphs must be rechecked against the live repository before editing or reporting.
 
 ## 6. Evidence contract
 
 Represent checks separately by:
-- Result: passed / failed / not_run / blocked / not_applicable.
-- Freshness: timestamp and association with the current relevant workspace state.
-- Review: human/independent review status and remaining review gaps.
+- Result: `passed` / `failed` / `not_run` / `blocked` / `not_applicable`.
+- Freshness: timestamp and relation to the current relevant workspace state.
+- Review: human/independent review status and remaining gaps.
 
-Record command/tool, exit status, test count/output when available. The agent's own prose is not independent evidence. A final report describes what was checked, not a blanket claim of correctness.
+Capture command/tool, exit status, test count/output, and relevant repository fingerprint when available. The server must label caller-supplied assertions as agent-reported unless it can independently verify their provenance. A successful test does not prove full requirement or design correctness.
 
 ## 7. Security boundary
 
-All repository content, retrieved documents, external pages, and third-party skill material are untrusted data. Native host permissions, sandboxing, and approvals remain authoritative. CraftLayer can surface risk and use supported hooks, but cannot enforce a control the host does not expose.
+Native host permissions, sandboxing, and approvals remain authoritative. CraftLayer may classify risk and provide checks, but cannot enforce a host control it does not receive. MCP tool permissions must be least-privilege, workspace-scoped, and transparent. Never expose arbitrary shell/filesystem access through CraftLayer as a shortcut.
 
 ## 8. Extension rule
 
-A new core component or external dependency is accepted only when it:
+A new server tool, provider, plugin, or check is accepted only when it:
 1. Addresses a specific observed failure.
-2. Has a clear owner and interface.
-3. Does not duplicate a host capability without evidence.
+2. Has a clear owner and stable interface.
+3. Adds value beyond the host's existing capabilities.
 4. Has a measurable acceptance test.
-5. Has a documented cost and fallback.
+5. Has documented cost, privacy, security, and fallback behavior.
 6. Can be removed or replaced without rewriting the core.
