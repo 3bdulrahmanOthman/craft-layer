@@ -392,7 +392,7 @@ craft-layer/
 │   ├── policies/
 │   ├── checks/
 │   └── schemas/
-├── skills/
+├── mcp-server/\n├── skills/
 │   └── <reviewed-skill>/
 │       ├── SKILL.md
 │       ├── references/
