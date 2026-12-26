@@ -34,7 +34,8 @@ This index links the delivery plan to the GitHub issue tracker. The issues are o
 - [#13 — Package reviewed first-release skills](../../issues/13)
 - [#14 — Requirement traceability and evidence-based completion](../../issues/14)
 - [#15 — Shared checks and lifecycle hook contracts](../../issues/15)
-- [#16 — Handoff, resume, and correction capture](../../issues/16)\n- [#24 — Implement the CraftLayer MCP server](../../issues/24)
+- [#16 — Handoff, resume, and correction capture](../../issues/16)
+- [#24 — Implement the CraftLayer MCP server](../../issues/24)
 
 These issues are gated by the Phase 0 decision in #11. They can be implemented in dependency-aware slices after their owning contracts are agreed.
 
@@ -51,11 +52,13 @@ Host packages reuse the shared core. #19 is conditional: it proceeds only if #4 
 
 #21 depends on #20. Report the pilot as exploratory and do not make superiority claims without appropriate evidence.
 
-## Phase 4 — First Release & Expansion
-- [#22 — Prepare the first CraftLayer release](../../issues/22)
-- [#23 — Evaluate additional hosts and specialist skill packs](../../issues/23)
+## Phase 4 — First MCP Release
+- [#22 — Prepare the first CraftLayer MCP release](../../issues/22)
 
-#23 depends on a validated first release. Add integrations and specialist skills only where demand and evaluation justify them.
+## Phase 5 — Native Plugins & Expansion (post-MCP)
+- [#23 — Evaluate native plugins/extensions for additional hosts](../../issues/23)
+
+#23 depends on a validated MCP release. Add native integrations and specialist skills only where demand and evaluation justify them.
 
 ## Issue types
 The repository connection used to create these issues exposes labels but not GitHub's native issue-type field or issue-type management. To keep type visible and consistent, each issue has:
