@@ -1,6 +1,6 @@
 # Phase 0 — Baseline Evaluation Protocol
 
-**Date prepared:** 2026-12-26  
+**Date prepared:** 2026-12-26; host selection update: 2026-12-27  
 **Status:** Pilot design; no baseline runs have been executed.  
 **Tracking:** [#6 host/model setup](../../issues/6) · [#7 task corpus and grading](../../issues/7) · [#8 trace logging](../../issues/8) · [#9 native-host baseline](../../issues/9) · [#10 developer interviews](../../issues/10) · [#11 Phase 0 decision](../../issues/11)
 
@@ -14,6 +14,14 @@ The pilot is an exploratory baseline, not a benchmark proving general superiorit
 4. Are simple tasks still handled simply?
 
 Do not add a policy, Skill, Hook, memory system, or agent role merely because it sounds like a best practice. Each addition must map to an observed failure and a later evaluation.
+
+### Provisional first host for instrumentation
+
+The first three-task Hook trace smoke test will use **Codex CLI on Windows**, subject to confirming that Codex CLI is available in the account and that the current free-plan allowance is sufficient for the short test. OpenAI's current plan documentation includes Codex on Free but states that usage limits vary by plan. This is not yet a repeatable 30-task model selection.
+
+The exact model is not preselected: record the active `model` slug received in the Codex Hook payload, Codex CLI version, Windows version, and usage state for every run. Do not mix model versions or silently switch hosts/models after a quota limit. If the environment is not stable, stop and update Issue #6 before the native baseline.
+
+The dedicated setup is documented in [HOOK_AUDIT_AND_FIRST_HOST.md](HOOK_AUDIT_AND_FIRST_HOST.md) and [CODEX_HOOK_SMOKE_TEST.md](CODEX_HOOK_SMOKE_TEST.md). The probe records event metadata only and includes a harmless, exact-match PreToolUse denial marker. It is not the CraftLayer Engine and does not impose engineering policy.
 
 ## 2. Comparison conditions
 
