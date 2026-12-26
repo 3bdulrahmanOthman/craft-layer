@@ -1,6 +1,6 @@
 # CraftLayer Issue Roadmap
 
-This index links the delivery plan to the GitHub issue tracker. The issues are ordered by phase and dependency; a later phase should not start before its decision gates are satisfied.
+This index links the delivery plan to the GitHub issue tracker. The issues are ordered by phase and dependency; later phases should not start before their decision gates are satisfied.
 
 ## Project coordination
 - [#1 — CraftLayer delivery epic](../../issues/1)
@@ -9,13 +9,13 @@ This index links the delivery plan to the GitHub issue tracker. The issues are o
 - [#2 — Establish evidence register and plan traceability](../../issues/2)
 - [#3 — Audit engineering skill sources](../../issues/3)
 - [#4 — Evaluate Cognee as Project Intelligence foundation](../../issues/4)
-- [#5 — Audit MCP compatibility across all target hosts](../../issues/5)
+- [#5 — Audit lifecycle Hook capabilities across all target hosts](../../issues/5)
 - [#6 — Select repeatable no-subscription host/model setup](../../issues/6)
 - [#7 — Define the 20–30 task pilot and grading protocol](../../issues/7)
 - [#8 — Validate external trace logging on three tasks](../../issues/8)
 - [#9 — Run the 30-task native-host baseline](../../issues/9)
 - [#10 — Validate problem/evidence value with five developers](../../issues/10)
-- [#11 — Synthesize findings and approve MVP boundary](../../issues/11)
+- [#11 — Synthesize findings and approve the Hook-first MVP boundary](../../issues/11)
 
 **Dependency order:**
 1. #2 creates the evidence register and reconciles documentation.
@@ -26,45 +26,49 @@ This index links the delivery plan to the GitHub issue tracker. The issues are o
 6. #11 is the Phase 0 gate and depends on the findings above.
 
 ### Phase 0 artifacts
-- [Initial source audit findings](INITIAL_FINDINGS.md) — preliminary Cognee and skill-source findings; explicitly not the final Phase 0 report.
-- [Open Vetta capability findings](OPEN_VETTA_INITIAL_FINDINGS.md) — plugin, skills, MCP, lifecycle hooks, permissions, and limitations.
+- [Initial source audit findings](INITIAL_FINDINGS.md) — preliminary Cognee and skill-source findings; not the final Phase 0 report.
+- [Open Vetta capability findings](OPEN_VETTA_INITIAL_FINDINGS.md) — plugin, Skills, MCP, lifecycle Hooks, permissions, and limitations.
+- [Baseline evaluation protocol](BASELINE_EVALUATION_PROTOCOL.md) — task profiles, trace schema, grading, and pilot limitations.
 
-## Phase 1 — Portable Engineering Core & MCP Server
+## Phase 1 — Shared Engineering Engine
 - [#12 — Engineering Entry and adaptive decision policy](../../issues/12)
-- [#13 — Package reviewed first-release skills](../../issues/13)
-- [#14 — Requirement traceability and evidence-based completion](../../issues/14)
-- [#15 — Shared checks and lifecycle hook contracts](../../issues/15)
-- [#16 — Handoff, resume, and correction capture](../../issues/16)
-- [#24 — Implement the CraftLayer MCP server](../../issues/24)
+- [#13 — Package reviewed first-release procedures](../../issues/13)
+- [#14 — Implement requirement traceability and evidence records](../../issues/14)
+- [#15 — Implement shared Hook runner, validators, and event contract](../../issues/15)
+- [#16 — Implement project state, handoff, resume, and correction capture](../../issues/16)
+- [#24 — Build the shared CraftLayer Engine and local invocation interface](../../issues/24)
 
-These issues are gated by the Phase 0 decision in #11. They can be implemented in dependency-aware slices after their owning contracts are agreed.
+All logic stays in one host-neutral Engine. No host-specific policy forks.
 
-## Phase 2 — MCP Compatibility & Project Intelligence
-- [#17 — Open Vetta plugin](../../issues/17)
-- [#18 — Antigravity (AGY) plugin](../../issues/18)
-- [#19 — Optional Cognee provider integration](../../issues/19)
-- [#25 — Validate MCP on Codex, Claude Code, Cursor, and Qoder](../../issues/25)
+## Phase 2 — Initial Host Hook Bridges
+- [#25 — Integrate and validate Hooks across Codex, Claude Code, Cursor, and Qoder](../../issues/25)
+- [#17 — Integrate and validate the Open Vetta Hook bridge](../../issues/17)
+- [#18 — Integrate and validate the Antigravity (AGY) Hook bridge](../../issues/18)
 
-Host packages reuse the shared core. #19 is conditional: it proceeds only if #4 recommends adoption and #5 confirms the host path. In AGY, account for the already-existing Cognee plugin and do not duplicate memory hooks or servers.
+Start with the Phase 0 baseline host, then the next best-supported host. Extend the same event/decision contract; record IDE/CLI/cloud differences, actual blocking behavior, trust requirements, and fail-open/fail-closed semantics.
 
-## Phase 3 — Evaluation & Refinement
-- [#20 — Compare Native Host, minimal guidance, Superpowers, and CraftLayer](../../issues/20)
-- [#21 — Holdout, regression, and efficiency optimization](../../issues/21)
+## Phase 3 — Project Intelligence & Optional MCP
+- [#19 — Evaluate and integrate Cognee behind the Project Intelligence provider interface](../../issues/19)
+- [#26 — Add an optional MCP knowledge/search interface](../../issues/26)
+
+MCP exposes project decisions, engineering lessons, ADRs, and approved Project Intelligence queries, or provides advisory access to a host without useful Hooks. It is not the enforcement mechanism. Cognee remains conditional on the evidence from #4.
+
+## Phase 4 — Evaluation & Refinement
+- [#20 — Compare Native Host, minimal guidance, Superpowers, and CraftLayer with Hooks](../../issues/20)
+- [#21 — Run holdout, regression, and efficiency optimization](../../issues/21)
 
 #21 depends on #20. Report the pilot as exploratory and do not make superiority claims without appropriate evidence.
 
-## Phase 4 — First MCP Release
-- [#22 — Prepare the first CraftLayer MCP release](../../issues/22)
+## Phase 5 — First Release & Expansion
+- [#22 — Prepare the first CraftLayer release](../../issues/22)
+- [#23 — Evaluate further thin host plugin/extension packaging](../../issues/23)
 
-## Phase 5 — Native Plugins & Expansion (post-MCP)
-- [#23 — Evaluate native plugins/extensions for additional hosts](../../issues/23)
-
-#23 depends on a validated MCP release. Add native integrations and specialist skills only where demand and evaluation justify them.
+Expand only with validated host capability profiles and user demand. Additional integrations remain thin wrappers around the same Engine.
 
 ## Issue types
 The repository connection used to create these issues exposes labels but not GitHub's native issue-type field or issue-type management. To keep type visible and consistent, each issue has:
-- A title prefix such as `[P0 · RESEARCH]`, `[P1 · CORE]`, `[P2 · INTEGRATION]`, `[P3 · EVALUATION]`, or `[P4 · RELEASE]`.
+- A title prefix such as [P0 · RESEARCH], [P1 · CORE], [P2 · INTEGRATION], [P3 · EVALUATION], or [P5 · EXPANSION].
 - A `## Type` section inside the issue body.
-- Existing repository labels (`enhancement` and/or `documentation`) for filtering.
+- Existing repository labels for filtering.
 
 This is an explicit representation of type, not a claim that GitHub native issue types were set.
