@@ -62,7 +62,7 @@ MCP may later expose search over Cognee-backed project knowledge, lessons, and d
 
 ## Current status
 
-**Phase 0 — Source Audit & Baseline is underway.** The product blueprint, initial source findings, and evaluation protocol are documented. The remaining work is to finish the Hook capability audit, validate the proposed baseline setup, and make an evidence-backed MVP decision.
+**Phase 0 — Source Audit & Baseline is underway.** Initial Cognee/Skill findings and the host Hook audit are documented. Codex CLI on Windows is the provisional first host for the three-task trace smoke test; the actual model, quota, and live Hook behavior are not yet validated. A metadata-only probe, repeatable synthetic tests, and three independent task fixtures are prepared.
 
 - [Complete Product Blueprint](docs/PROJECT_PLAN.md)
 - [Architecture](docs/ARCHITECTURE.md)
