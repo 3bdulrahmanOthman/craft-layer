@@ -1,6 +1,6 @@
 # Codex CLI — Phase 0 Hook Trace Smoke Test
 
-**Status:** Setup prepared; not installed or executed on the user's machine.  
+**Status:** Synthetic probe tests passed on the user's Windows machine (4/4, 2026-12-27); live Codex Hook integration remains untested.  
 **Target:** Codex CLI on Windows.  
 **Purpose:** Validate lifecycle event capture and one harmless PreToolUse denial before running the native-host baseline.
 
@@ -33,9 +33,15 @@ Default location on Windows:
 
 Override with the environment variable CRAFTLAYER_PHASE0_LOG. The script refuses to write inside the current working directory.
 
-## 2.1 Run the local synthetic tests first
+## 2.1 Local synthetic test result
 
-From the repository root, run:
+The user ran the following from `J:\\craft-layer` on Windows on 2026-12-27:
+
+    python -m unittest discover -s scripts/phase0 -p "test_codex_hook_probe.py" -v
+
+Result: **4 tests passed, 0 failures, 0 errors** (0.798 seconds). The passing cases were exact harmless-marker denial response, metadata-only normal-event logging, refusal to write inside the workspace, and non-denial of a similar command. This verifies the probe's local behavior only; it does not verify Codex event delivery, trust review, or host-applied blocking.
+
+For a fresh checkout, the synthetic tests can be rerun from the repository root with:
 
     py -m unittest discover -s scripts/phase0 -p "test_*.py" -v
 
@@ -44,6 +50,8 @@ The test file is [test_codex_hook_probe.py](../../scripts/phase0/test_codex_hook
 The three independent repositories and prompts are in [the Codex smoke-task pack](../../evals/phase0/codex-hook-smoke/tasks/TASKS.md). Use a fresh copy of each fixture per run.
 
 ## 3. Hook configuration
+
+Codex's current documentation places the default Windows user hooks file at `%USERPROFILE%\\.codex\\hooks.json` (or `$CODEX_HOME\\hooks.json` when CODEX_HOME is set). It also supports project-level `.codex/hooks.json` files only for trusted project layers. For this initial test, prefer the user-level file so the disposable smoke fixtures do not each need a project trust setup.
 
 Merge these entries into the existing user-level Codex hooks file:
 
