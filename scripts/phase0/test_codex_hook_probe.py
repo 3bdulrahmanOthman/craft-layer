@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-PROBE = Path(__file__).with_name("codex_hook_probe.py")
+PROBE = Path(__file__).resolve().with_name("codex_hook_probe.py")
 SENTINEL = "echo CRAFTLAYER_HOOK_DENY_PROBE"
 
 
