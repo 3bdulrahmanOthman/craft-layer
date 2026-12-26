@@ -10,7 +10,7 @@ CraftLayer is a portable engineering layer that helps existing AI coding agents 
 
 AI coding harnesses already provide agent runtimes, orchestration, tools, subagents, terminals, workspaces, and often skills or hooks. The gap CraftLayer targets is the engineering judgment that determines **which practices are appropriate, when they should be used, and what evidence is needed before calling work complete**.
 
-CraftLayer adds a compact engineering entry policy, a reviewed set of task-triggered skills, lightweight checks, and host-specific plugin packages.
+CraftLayer first ships as a standalone MCP server exposing a compact engineering entry policy, reviewed task-triggered guidance, project-context access, evidence/state tools, and correction capture. Native plugins and extensions are a later layer for host-specific skills, commands, hooks, and installation UX.
 
 ## What it helps with
 
@@ -56,7 +56,7 @@ CraftLayer will adopt, adapt, merge, split, reference, or reject individual skil
 
 CraftLayer distinguishes live codebase inspection, procedural skills, reference knowledge, and persistent engineering memory. Graph-based project context and systems such as Cognee, Memless, and KVCARD are optional research candidates, not required MVP dependencies. They will be integrated only if evaluation demonstrates a concrete improvement over host-native search and lightweight project state.
 
-## Current status
+## MCP-first delivery\n\nThe first product is an MCP server, not a host plugin. It will start with local STDIO for workspace-local access; Streamable HTTP can be added later if remote operation is justified and security, authentication, isolation, and data handling are designed. MCP gives compatible hosts a portable way to discover and call CraftLayer capabilities, but it does not guarantee that every task invokes CraftLayer or provide universal lifecycle hooks. Native plugins are a post-MCP enhancement when they materially improve activation or UX.\n\nInitial host compatibility research covers Codex, Claude Code, Cursor, Qoder, Antigravity, and Open Vetta. Support means connecting to MCP; it does not imply equal behavior or runtime validation.\n\n## Current status
 
 **Phase 0 — Source Audit & Baseline is underway.** The product blueprint and skill-review process are documented; implementation and the final skill bundle are not yet complete. Initial source-audit findings are recorded in [docs/phase-0/INITIAL_FINDINGS.md](docs/phase-0/INITIAL_FINDINGS.md), and the [issue roadmap](docs/phase-0/README.md) tracks the ordered work.
 
@@ -84,7 +84,7 @@ This is the intended structure. Directories are added when they contain reviewed
 ## Design principles
 
 - **Native-first:** use host capabilities rather than rebuilding them.
-- **One core, thin plugins:** share methodology; isolate host-specific packaging.
+- **MCP-first, one core:** expose portable capabilities before host-specific packaging.\n- **Thin plugins later:** add only host capabilities MCP cannot provide, such as lifecycle hooks and native skill discovery.
 - **Focused skills:** load only what the task needs.
 - **Evidence over claims:** report checks accurately and disclose gaps.
 - **Adaptive depth:** scale process to scope, uncertainty, and risk.
