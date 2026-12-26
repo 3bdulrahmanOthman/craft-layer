@@ -424,7 +424,7 @@ The first usable release focuses on:
 - Thin plugins for Open Vetta and Antigravity, validated against current host behavior.
 - Baseline and holdout evaluation for representative tasks.
 
-The first release does not require a proprietary runtime, vector database, GraphRAG, Cognee, Memless, KVCARD, autonomous learning engine, large observability platform, or broad multi-host matrix. These remain optional research tracks until evidence shows a specific need.
+Native host plugins, lifecycle hooks, a remote hosted MCP service, proprietary runtime, custom vector database/GraphRAG, mandatory Cognee, Memless, KVCARD, autonomous learning engine, and large observability platform are not prerequisites for the first MCP release. Project Intelligence providers remain optional until Phase 0 evidence supports adoption.
 
 ## 15. Evaluation and success criteria
 
@@ -509,7 +509,7 @@ The first usable release is ready when:
 7. Handoff state is concise and revalidated before use.
 8. Security boundaries and host permission limitations are explicit.
 9. Evaluation shows meaningful improvement on target failures without unacceptable overhead or regressions.
-10. Installation, upgrade, troubleshooting, and contribution guidance are documented.
+10. Installation, upgrade, troubleshooting, transport, workspace scoping, and contribution guidance are documented.\n11. No native plugin is required for the first MCP release; any post-release plugin need is based on a measured host-specific gap.
 
 ## 18. Product success statement
 
