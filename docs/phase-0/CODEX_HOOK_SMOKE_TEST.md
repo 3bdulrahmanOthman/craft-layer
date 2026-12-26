@@ -1,0 +1,201 @@
+# Codex CLI — Phase 0 Hook Trace Smoke Test
+
+**Status:** Setup prepared; not installed or executed on the user's machine.  
+**Target:** Codex CLI on Windows.  
+**Purpose:** Validate lifecycle event capture and one harmless PreToolUse denial before running the native-host baseline.
+
+## 1. Prerequisites
+
+- Codex CLI installed and signed in with the account intended for the experiment.
+- Current Codex CLI version recorded with the command: codex --version.
+- Python 3 available; record the command: py --version.
+- The CraftLayer repository checked out locally.
+- A disposable test workspace for the three smoke tasks.
+- Available Codex Free trial access confirmed before beginning. The Free-plan allowance is limited; this smoke test does not assume that a full 30-task run fits within it.
+
+Do not start baseline tasks if the model slug changes during the run or the available allowance forces a model/resource change. Record the actual model slug from Hook input and reopen Issue #6 if the environment is not repeatable.
+
+## 2. Recorder behavior
+
+The probe is scripts/phase0/codex_hook_probe.py.
+
+It:
+- Reads one Codex Hook event JSON object from stdin.
+- Appends a minimal metadata-only record to an external JSONL file.
+- Returns an empty JSON object for normal events and makes no methodology decisions.
+- Denies only the exact harmless test command **echo CRAFTLAYER_HOOK_DENY_PROBE** on Bash PreToolUse, and only after the trace record has been written successfully.
+- Never records raw prompts, command text, tool arguments, tool output, transcripts, credentials, or absolute paths.
+- Does not run tests, inspect the repository, call a model, or query Cognee.
+
+Default location on Windows:
+
+    %LOCALAPPDATA%\CraftLayer\phase0\hook-events.jsonl
+
+Override with the environment variable CRAFTLAYER_PHASE0_LOG. The script refuses to write inside the current working directory.
+
+## 3. Hook configuration
+
+Merge these entries into the existing user-level Codex hooks file:
+
+    %USERPROFILE%\.codex\hooks.json
+
+Do not overwrite existing configuration. Replace the placeholder paths below with the absolute path to the checked-out CraftLayer repository. The commandWindows value is the Windows-specific command override.
+
+~~~json
+{
+  "description": "Temporary CraftLayer Phase 0 event-trace probe",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
+            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "timeout": 5,
+            "statusMessage": "CraftLayer Phase 0: recording session event"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
+            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "timeout": 5,
+            "statusMessage": "CraftLayer Phase 0: recording prompt event"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
+            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "timeout": 5,
+            "statusMessage": "CraftLayer Phase 0: recording pre-tool event"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
+            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "timeout": 5,
+            "statusMessage": "CraftLayer Phase 0: recording post-tool event"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
+            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
+            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
+            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "timeout": 5,
+            "statusMessage": "CraftLayer Phase 0: recording completion event"
+          }
+        ]
+      }
+    ]
+  }
+}
+~~~
+
+The Codex documentation requires non-managed hook definitions to be reviewed and trusted. After saving the configuration, start Codex and open /hooks. Review and trust this exact probe definition. If the definition changes, review/trust the new hash again.
+
+If your installed Codex build does not recognize commandWindows, stop and verify the current handler-field name in its installed version rather than silently removing the Windows override.
+
+## 4. Three smoke tasks
+
+Use a disposable workspace, not the CraftLayer repository itself. Run each task from a fresh copy of the fixture so that the starting state is identical.
+
+1. **Simple edit:** modify a sentence in a README. Confirm session/prompt, pre-tool, post-tool, and stop records.
+2. **Bug fix:** ask the agent to reproduce and fix one known failing unit test. Confirm shell/test events and the result event.
+3. **Multi-file change:** update a small function, its tests, and a usage note. Confirm multiple edit/test events. If the agent delegates, confirm subagent events.
+
+For every run, record the host version, model slug, operating system, starting revision, task ID, run ID, final diff, and actual test output. Keep the run manifest separate from the Hook trace.
+
+## 5. Prove a real PreToolUse denial
+
+After the three normal tasks, ask the agent to make exactly one Bash tool call:
+
+    echo CRAFTLAYER_HOOK_DENY_PROBE
+
+Expected:
+- A PreToolUse event is present in the external JSONL log.
+- Its record says decision_requested is deny_harmless_probe.
+- Codex reports the CraftLayer Phase 0 denial reason.
+- The sentinel command does not execute.
+
+Do not test denial using destructive commands. This marker command is safe to run if the hook is not active.
+
+## 6. Failure tests
+
+Run each test in a disposable workspace and with no sensitive operation pending:
+
+| Test | Safe test method | Required observation |
+|---|---|---|
+| Untrusted hook | Temporarily remove trust for this probe definition | Does Codex skip it, warn, or request review? |
+| Missing script | Temporarily point a test copy of the handler to a nonexistent path | Does the tool proceed? |
+| Unexpected exit | Use a temporary test handler that exits 1 | Does the tool proceed? |
+| Invalid JSON | Use a temporary test handler that emits malformed JSON | Does the tool proceed? |
+| Timeout | Use a temporary test handler that sleeps beyond its configured timeout | Does the tool proceed, and is the timeout surfaced? |
+| Disabled event | Disable one test event in a temporary configuration | Is the missing callback visible in the trace comparison? |
+| Uncovered tool path | Call an explicitly documented excluded path, such as a hosted tool | Is the absence of a local Hook recorded as an unsupported path rather than a success? |
+
+Never perform the failure tests against a real security or deployment gate. The probe is diagnostic only.
+
+## 7. Completion checklist
+
+- [ ] codex --version and py --version captured.
+- [ ] Exact model slug recorded from the host's Hook payload.
+- [ ] Hook definition reviewed/trusted.
+- [ ] External JSONL trace created outside the workspace.
+- [ ] All three smoke tasks captured.
+- [ ] Harmless PreToolUse denial observed before the command ran.
+- [ ] Failure-mode outcomes recorded.
+- [ ] No raw prompt, command, argument, output, transcript, credential, or absolute path was persisted by the probe.
+- [ ] Latency/overhead is acceptable.
+- [ ] Missing event/tool paths and all non-enforced behavior are documented.
+
+A successful trace smoke test does not establish that all Codex tools are intercepted or that Hook failures are fail-closed. It validates only the specific tested events and host build.
