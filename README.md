@@ -69,6 +69,9 @@ MCP may later expose search over Cognee-backed project knowledge, lessons, and d
 - [Host Hook Compatibility](docs/HOST_COMPATIBILITY.md)
 - [Skill Review Register](docs/SKILL_REVIEW.md)
 - [Issue Roadmap](docs/phase-0/README.md)
+- [Hook audit and first-host selection](docs/phase-0/HOOK_AUDIT_AND_FIRST_HOST.md)
+- [Codex Hook smoke-test protocol](docs/phase-0/CODEX_HOOK_SMOKE_TEST.md)
+- [Phase 0 Evidence Register](docs/phase-0/EVIDENCE_REGISTER.md)
 
 ## Repository layout
 
