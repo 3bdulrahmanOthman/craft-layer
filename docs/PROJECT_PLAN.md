@@ -84,7 +84,7 @@ The engine should be callable as a local executable/library. A Hook invokes it f
 - **Learning governance:** extract candidate lessons from completed work, but require review before changing shared Skills or policies.
 - **Knowledge provider interface:** retrieve project decisions, code relationships, and lessons from Cognee or another approved provider.
 
-### 4.1.2 Hook bridge contract
+### 4.1.2 Automatic invocation versus semantic reasoning\n\nA prompt/session Hook can invoke CraftLayer automatically and inject compact, relevant guidance. The model does not need to remember to call an MCP tool for that event. The local Engine is not a second LLM: it handles deterministic signals, policy, state, and evidence, while semantic reasoning remains with the host model unless the host explicitly supports a bounded model-backed Hook handler. Where a host cannot inject context, the bridge can still perform supported deterministic pre-tool, post-tool, and completion checks; higher-level engineering methodology becomes less automatic and must be marked accordingly.\n\n### 4.1.3 Hook bridge contract
 
 All host bridges use one normalized event contract, including:
 - Event type and event ID.
@@ -105,7 +105,7 @@ The engine returns a normalized decision such as:
 
 The bridge maps the decision to the host's exact schema. Unsupported decisions become explicit advisory records; they must never be silently described as enforced.
 
-### 4.1.3 Enforcement boundary
+### 4.1.4 Enforcement boundary
 
 Hooks are deterministic event callbacks, but their guarantees differ by host, runtime surface, event, trust state, and failure mode. A host may fail open on script errors/timeouts, skip hooks that are not trusted, omit certain tool paths, or lack a blockable event entirely.
 
@@ -122,7 +122,7 @@ Only deterministic checks on a blockable event can be treated as a gate. Enginee
 
 Critical security controls must use the host's actual sandbox, permissions, approvals, and trusted/managed Hook mechanisms. A fail-open user Hook is not a security boundary.
 
-### 4.1.4 Optional MCP interface
+### 4.1.5 Optional MCP interface
 
 MCP is a secondary interface, not the primary workflow controller. Add it only when useful for:
 - Searching durable lessons, project decisions, ADRs, and codebase knowledge.
@@ -134,7 +134,7 @@ For hosts without Hooks, MCP can supply instructions and tools, but the model ma
 
 Begin with local access and an explicit project boundary. A remote/shared MCP service requires authentication, user/project isolation, data retention, and privacy controls before implementation.
 
-### 4.1.5 No competing runtime
+### 4.1.6 No competing runtime
 
 The host continues to own the model loop, orchestration, subagents, terminal, filesystem, Git, sandbox, and execution. CraftLayer does not schedule agents or run a replacement workflow engine. It supplies the Engineering Intelligence policy and uses host events to observe, guide, and validate the work.
 
