@@ -34,7 +34,7 @@ This index links the delivery plan to the GitHub issue tracker. The issues are o
 - [#12 — Engineering Entry and adaptive decision policy](../../issues/12)
 - [#13 — Package reviewed first-release procedures](../../issues/13)
 - [#14 — Implement requirement traceability and evidence records](../../issues/14)
-- [#15 — Implement shared Hook runner, validators, and event contract](../../issues/15)
+- [#15 — Define shared Hook contracts and portable validators](../../issues/15)
 - [#16 — Implement project state, handoff, resume, and correction capture](../../issues/16)
 - [#24 — Build the shared CraftLayer Engine and local invocation interface](../../issues/24)
 
