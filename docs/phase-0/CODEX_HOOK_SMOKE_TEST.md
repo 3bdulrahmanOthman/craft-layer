@@ -11,7 +11,7 @@
 - Python 3 available; record the command: py --version.
 - The CraftLayer repository checked out locally.
 - A disposable test workspace for the three smoke tasks.
-- Available Codex Free trial access confirmed before beginning. The Free-plan allowance is limited; this smoke test does not assume that a full 30-task run fits within it.
+- Codex CLI access through the Free plan confirmed before beginning. Usage limits are plan-dependent; this smoke test does not assume that a full 30-task run fits within the available allowance.
 
 Do not start baseline tasks if the model slug changes during the run or the available allowance forces a model/resource change. Record the actual model slug from Hook input and reopen Issue #6 if the environment is not repeatable.
 
