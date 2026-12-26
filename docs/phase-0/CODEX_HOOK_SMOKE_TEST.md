@@ -163,6 +163,30 @@ The Codex documentation requires non-managed hook definitions to be reviewed and
 
 If your installed Codex build does not recognize commandWindows, stop and verify the current handler-field name in its installed version rather than silently removing the Windows override.
 
+## 3.1 Troubleshooting: "Hook exited with code 1"
+
+The synthetic tests use the current `python` interpreter through `sys.executable`, while the initial Windows hook command uses `py -3`. These can resolve to different Python installations. The probe's `main()` catches ordinary runtime exceptions and returns exit code 0; therefore a process exit code 1 most likely occurs before `main()` (for example, Python Launcher/interpreter selection, script path, or Python startup/parse failure). This is a diagnostic hypothesis, not yet a confirmed root cause.
+
+Before changing the hook configuration, run these checks in PowerShell:
+
+    Get-Command python, py -ErrorAction SilentlyContinue | Format-Table Name, Source -AutoSize
+    python --version
+    py -3 --version
+
+Then test whether each launcher can start the exact script from the repository path:
+
+    '' | python "J:/craft-layer/scripts/phase0/codex_hook_probe.py"
+    "python exit=$LASTEXITCODE"
+
+    '' | py -3 "J:/craft-layer/scripts/phase0/codex_hook_probe.py"
+    "py exit=$LASTEXITCODE"
+
+Expected for a successful launch: the script prints `{}` and exits with code 0. The empty input is deliberately just a launch test; it is not an authentic Codex event. The probe writes only metadata and does not modify repository files.
+
+If `python` exits 0 but `py -3` fails, change **only** the Windows override (`commandWindows`) in the existing hooks file from `py -3` to `python`, preserving the exact absolute script path. Then restart/reload the CLI hook configuration, review/trust the changed definition in `/hooks`, and repeat one harmless `Get-Location` action.
+
+If both launchers exit 0 manually but Codex still reports code 1, open the failing event in `/hooks` and capture its displayed command/source and any stderr detail. Also verify whether the Windows override was actually selected. Do not replace `commandWindows` with a guessed field or change the probe code until the exact command Codex executed is known.
+
 ## 4. Three smoke tasks
 
 Use the reproducible [task pack](../../evals/phase0/codex-hook-smoke/tasks/TASKS.md), not the CraftLayer repository itself. It contains separate fixtures for a simple README edit, a known discount-calculation bug, and a small multi-file feature. Run each task from a fresh copy of its fixture so that the starting state is identical.
