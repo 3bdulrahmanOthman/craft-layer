@@ -43,6 +43,7 @@ These issues are gated by the Phase 0 decision in #11. They can be implemented i
 - [#17 — Open Vetta plugin](../../issues/17)
 - [#18 — Antigravity (AGY) plugin](../../issues/18)
 - [#19 — Optional Cognee provider integration](../../issues/19)
+- [#25 — Validate MCP on Codex, Claude Code, Cursor, and Qoder](../../issues/25)
 
 Host packages reuse the shared core. #19 is conditional: it proceeds only if #4 recommends adoption and #5 confirms the host path. In AGY, account for the already-existing Cognee plugin and do not duplicate memory hooks or servers.
 
