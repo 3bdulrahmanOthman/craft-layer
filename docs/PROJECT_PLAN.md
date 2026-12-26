@@ -374,6 +374,7 @@ A plugin is an optional integration shell around the same core and MCP contract.
 
 The host owns agent loop, model calls, native orchestration, subagents, shell/filesystem/Git execution, approvals, sandbox, and permission enforcement. CraftLayer provides methodology, tools/resources, guidance, evidence contracts, and project-intelligence access. Native plugin hooks can improve activation later but do not create a competing runtime.
 
+
 ## 13. Repository structure
 
 The intended structure is:
@@ -392,39 +393,34 @@ craft-layer/
 │   ├── policies/
 │   ├── checks/
 │   └── schemas/
-├── mcp-server/\n├── skills/
-│   └── <reviewed-skill>/
-│       ├── SKILL.md
-│       ├── references/
-│       └── scripts/
-├── plugins/
-│   ├── open-vetta/
-│   └── antigravity/
-├── scripts/
-├── evals/
-│   ├── cases/
-│   ├── fixtures/
-│   └── rubrics/
-└── tests/
+├── mcp-server/             # First delivery surface; local STDIO initially
+├── skills/                 # Reviewed, host-neutral procedures
+├── scripts/                # Setup, checks, and evaluation utilities
+├── evals/                  # Cases, fixtures, rubrics, and baselines
+├── tests/                  # Automated core/server tests
+├── hooks/                  # Optional later lifecycle bindings
+└── plugins/                # Optional later native host packages
 ```
 
-Directories are created only when they contain real implementation. Keep one authoritative home for each policy. No duplicate copies of the core per host.
+Directories are created only when they contain real implementation. Keep one authoritative home for each policy. Native host packages are added later only when justified by an observed MCP limitation.
+
 
 ## 14. MVP scope
 
 The first usable release focuses on:
-- One compact engineering entry policy.
-- A small, audited skill set (target 8–13 maximum; fewer is better if sufficient).
-- Clear task triggers, exclusions, and explicit/manual invocation fallback.
-- Quick, standard, and high-assurance depth with deterministic escalation signals.
-- A minimal set of shared checks and host-supported lifecycle hooks.
-- Evidence-aware completion reporting.
-- Concise handoff/resumption.
-- A correction log with reviewed promotion.
-- Thin plugins for Open Vetta and Antigravity, validated against current host behavior.
+- One compact host-neutral Engineering Entry policy.
+- A small, audited set of task-triggered procedures.
+- Clear triggers, exclusions, and explicit MCP invocation fallback.
+- Quick, Standard, and High-Assurance depth with stable risk escalation.
+- One small MCP server exposing task assessment and relevant guidance.
+- Local STDIO transport with explicit workspace-root binding and least-privilege access.
+- Optional Project Intelligence provider interface (Cognee only if Phase 0 approves it).
+- Requirement traceability and evidence records with honest provenance/freshness.
+- Lightweight handoff and correction capture through explicit MCP calls.
+- Portable validators callable through MCP where they provide measurable value.
 - Baseline and holdout evaluation for representative tasks.
 
-Native host plugins, lifecycle hooks, a remote hosted MCP service, proprietary runtime, custom vector database/GraphRAG, mandatory Cognee, Memless, KVCARD, autonomous learning engine, and large observability platform are not prerequisites for the first MCP release. Project Intelligence providers remain optional until Phase 0 evidence supports adoption.
+Native host plugins, lifecycle hooks, remote hosted service, proprietary runtime, custom vector database/GraphRAG, mandatory Cognee, Memless, KVCARD, autonomous learning engine, and large observability platform are not prerequisites for this first MCP release. Project Intelligence providers remain optional until Phase 0 evidence supports adoption.
 
 ## 15. Evaluation and success criteria
 
@@ -497,19 +493,21 @@ Use objective tests where possible, rubric-based review for qualitative quality,
 - Avoid duplicated policies and duplicated Cognee hooks.
 - Expand host-by-host after compatibility testing and user demand.
 
+
 ## 17. Definition of done
 
 The first usable release is ready when:
-1. Every shipped skill has been inspected, licensed, attributed, and evaluated for overlap.
-2. Simple tasks stay lightweight and high-risk tasks reliably escalate on explicit risk signals.
-3. The same core assets work through both initial host plugins with documented limitations.
-4. Relevant skills are discoverable and manually invokable.
-5. Checks report real execution evidence and current freshness.
+1. Every shipped procedure has been inspected, licensed, attributed, and evaluated for overlap.
+2. Simple tasks stay lightweight and high-risk tasks escalate on explicit risk signals.
+3. The MCP server connects reliably to the baseline host and has documented compatibility findings for other target clients.
+4. Relevant procedures can be retrieved and explicitly invoked through MCP; native Skill packaging is not required for the first release.
+5. Checks report real execution evidence with clear provenance and freshness.
 6. Completion reports distinguish what was tested, what was not, and what remains for review.
-7. Handoff state is concise and revalidated before use.
-8. Security boundaries and host permission limitations are explicit.
+7. Handoff state is concise, project-scoped, and revalidated before use.
+8. Workspace access, security boundaries, and host permission limitations are explicit.
 9. Evaluation shows meaningful improvement on target failures without unacceptable overhead or regressions.
-10. Installation, upgrade, troubleshooting, transport, workspace scoping, and contribution guidance are documented.\n11. No native plugin is required for the first MCP release; any post-release plugin need is based on a measured host-specific gap.
+10. Installation, update, troubleshooting, transport, workspace scoping, and contribution guidance are documented.
+11. No native plugin is required for the first MCP release; any later plugin has a measured host-specific reason.
 
 ## 18. Product success statement
 
