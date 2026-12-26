@@ -9,7 +9,7 @@ This index links the delivery plan to the GitHub issue tracker. The issues are o
 - [#2 — Establish evidence register and plan traceability](../../issues/2)
 - [#3 — Audit engineering skill sources](../../issues/3)
 - [#4 — Evaluate Cognee as Project Intelligence foundation](../../issues/4)
-- [#5 — Audit Open Vetta and Antigravity (AGY)](../../issues/5)
+- [#5 — Audit MCP compatibility across all target hosts](../../issues/5)
 - [#6 — Select repeatable no-subscription host/model setup](../../issues/6)
 - [#7 — Define the 20–30 task pilot and grading protocol](../../issues/7)
 - [#8 — Validate external trace logging on three tasks](../../issues/8)
@@ -29,16 +29,16 @@ This index links the delivery plan to the GitHub issue tracker. The issues are o
 - [Initial source audit findings](INITIAL_FINDINGS.md) — preliminary Cognee and skill-source findings; explicitly not the final Phase 0 report.
 - [Open Vetta capability findings](OPEN_VETTA_INITIAL_FINDINGS.md) — plugin, skills, MCP, lifecycle hooks, permissions, and limitations.
 
-## Phase 1 — Portable Engineering Core
+## Phase 1 — Portable Engineering Core & MCP Server
 - [#12 — Engineering Entry and adaptive decision policy](../../issues/12)
 - [#13 — Package reviewed first-release skills](../../issues/13)
 - [#14 — Requirement traceability and evidence-based completion](../../issues/14)
 - [#15 — Shared checks and lifecycle hook contracts](../../issues/15)
-- [#16 — Handoff, resume, and correction capture](../../issues/16)
+- [#16 — Handoff, resume, and correction capture](../../issues/16)\n- [#24 — Implement the CraftLayer MCP server](../../issues/24)
 
 These issues are gated by the Phase 0 decision in #11. They can be implemented in dependency-aware slices after their owning contracts are agreed.
 
-## Phase 2 — Host Plugins & Project Intelligence
+## Phase 2 — MCP Compatibility & Project Intelligence
 - [#17 — Open Vetta plugin](../../issues/17)
 - [#18 — Antigravity (AGY) plugin](../../issues/18)
 - [#19 — Optional Cognee provider integration](../../issues/19)
