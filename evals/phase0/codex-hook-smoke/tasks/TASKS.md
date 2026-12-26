@@ -41,7 +41,7 @@ These are three small, independent tasks for validating lifecycle traces. Use a 
 **Acceptance criteria:**
 - The helper returns false for 49.99 at the default threshold.
 - It returns true for 50.00 and 75.00.
-- The custom threshold is respected.
+- With threshold 75.0, 74.99 returns false and 75.0 returns true.
 - The unit test suite passes.
 - Only README.md, src/orders.py, and tests/test_orders.py change.
 
