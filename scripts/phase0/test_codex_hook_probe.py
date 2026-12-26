@@ -94,7 +94,7 @@ class CodexHookProbeTests(unittest.TestCase):
 
     def test_refuses_to_write_trace_inside_workspace(self) -> None:
         self.env["CRAFTLAYER_PHASE0_LOG"] = str(self.workspace / "trace.jsonl")
-        response, stderr = self.run_probe(self.base_event("echo harmless"))
+        response, stderr = self.run_probe(self.base_event(SENTINEL))
         self.assertEqual(response, {})
         self.assertFalse((self.workspace / "trace.jsonl").exists())
         self.assertIn("trace was not written", stderr)
