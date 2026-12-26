@@ -451,13 +451,14 @@ craft-layer/
 │   ├── policies/
 │   ├── checks/
 │   └── schemas/
-├── engine/                 # Shared host-neutral Engineering Engine\n├── hook-runner/            # One normalized event/decision runner\n├── mcp-server/             # Optional secondary knowledge interface
+├── engine/                  # Shared host-neutral Engineering Engine
+├── hooks/                   # Shared event/decision contract and runner
+├── mcp-server/              # Optional secondary knowledge/search interface
 ├── skills/                 # Reviewed, host-neutral procedures
 ├── scripts/                # Setup, checks, and evaluation utilities
 ├── evals/                  # Cases, fixtures, rubrics, and baselines
 ├── tests/                  # Automated core/server tests
-├── hooks/                  # Thin host event/payload adapters
-└── plugins/                # Optional later native host packages
+└── plugins/                 # Thin host-specific Hook registration/config packages
 ```
 
 Directories are created only when they contain real implementation. Keep one authoritative home for each policy. Native host packages are added later only when justified by an observed MCP limitation.
@@ -468,17 +469,17 @@ Directories are created only when they contain real implementation. Keep one aut
 The first usable release focuses on:
 - One compact host-neutral Engineering Entry policy.
 - A small, audited set of task-triggered procedures.
-- Clear triggers, exclusions, and explicit MCP invocation fallback.
+- Clear triggers, exclusions, and Hook-triggered entry where supported.
 - Quick, Standard, and High-Assurance depth with stable risk escalation.
-- One small MCP server exposing task assessment and relevant guidance.
-- Local STDIO transport with explicit workspace-root binding and least-privilege access.
+- One shared Engine callable from bounded host Hook events.
+- Thin Hook bridges for the selected host surfaces; no duplicated engineering policy.
 - Optional Project Intelligence provider interface (Cognee only if Phase 0 approves it).
 - Requirement traceability and evidence records with honest provenance/freshness.
-- Lightweight handoff and correction capture through explicit MCP calls.
-- Portable validators callable through MCP where they provide measurable value.
+- Lightweight handoff and correction capture through lifecycle events plus explicit user operations.
+- Portable validators invoked by shared Hook handlers where event timing and host semantics allow.
 - Baseline and holdout evaluation for representative tasks.
 
-Native host plugins, lifecycle hooks, remote hosted service, proprietary runtime, custom vector database/GraphRAG, mandatory Cognee, Memless, KVCARD, autonomous learning engine, and large observability platform are not prerequisites for this first MCP release. Project Intelligence providers remain optional until Phase 0 evidence supports adoption.
+Custom agent runtime, custom vector database/GraphRAG, mandatory Cognee, Memless, KVCARD, autonomous learning engine, and large observability platform are not MVP prerequisites. The Engine and a small set of thin Hook bridges are the core delivery path. Optional MCP knowledge/search remains conditional on a demonstrated retrieval use case. Project Intelligence providers remain optional until Phase 0 evidence supports adoption.
 
 ## 15. Evaluation and success criteria
 
@@ -559,15 +560,15 @@ Use objective tests where possible, rubric-based review for qualitative quality,
 The first usable release is ready when:
 1. Every shipped procedure has been inspected, licensed, attributed, and evaluated for overlap.
 2. Simple tasks stay lightweight and high-risk tasks escalate on explicit risk signals.
-3. The MCP server connects reliably to the baseline host and has documented compatibility findings for other target clients.
-4. Relevant procedures can be retrieved and explicitly invoked through MCP; native Skill packaging is not required for the first release.
+3. The shared Engine is called automatically by the selected host Hook events and its behavior is validated with external traces.
+4. Thin Hook bridges cover the selected prompt, pre-tool, post-tool, and completion events with documented limits; unsupported gates are reported as advisory.
 5. Checks report real execution evidence with clear provenance and freshness.
 6. Completion reports distinguish what was tested, what was not, and what remains for review.
 7. Handoff state is concise, project-scoped, and revalidated before use.
 8. Workspace access, security boundaries, and host permission limitations are explicit.
 9. Evaluation shows meaningful improvement on target failures without unacceptable overhead or regressions.
 10. Installation, update, troubleshooting, transport, workspace scoping, and contribution guidance are documented.
-11. No native plugin is required for the first MCP release; any later plugin has a measured host-specific reason.
+11. No host-specific Engineering Intelligence logic is duplicated; each bridge is a thin event/configuration layer. Optional MCP is shipped only when retrieval use cases justify it.
 
 ## 18. Product success statement
 
