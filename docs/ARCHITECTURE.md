@@ -57,7 +57,17 @@ A bridge is limited to:
 
 The bridge must not contain a second implementation of engineering methodology, task routing, or assurance policy. No per-host fork of the Engine is allowed.
 
-### 4.1 Automatic entry versus semantic reasoning\n\nA prompt/session Hook can invoke CraftLayer automatically and return a compact instruction/context payload at the start of work. This solves the activation problem for that event: the model does not need to remember to call CraftLayer first. It does not mean the local Engine independently understands every semantic detail or can force the model to follow every recommendation.\n\nThe default division is:\n- The shared Engine deterministically checks stable signals, project state, policies, risk indicators, required fields, evidence, and host capabilities.\n- The host model reasons about ambiguous intent, trade-offs, and code semantics using the Engine-provided method/context.\n- A model-backed Hook handler may perform semantic analysis only where the host explicitly provides that capability, and it must remain bounded and auditable.\n- If a host cannot inject prompt context at entry, the bridge can still enforce supported deterministic pre-tool/post-tool/completion checks, while higher-level methodology becomes less automatic.\n\n### 4.2 Normalized event contract
+### 4.1 Automatic entry versus semantic reasoning
+
+A prompt/session Hook can invoke CraftLayer automatically and return a compact instruction/context payload at the start of work. This solves the activation problem for that event: the model does not need to remember to call CraftLayer first. It does not mean the local Engine independently understands every semantic detail or can force the model to follow every recommendation.
+
+The default division is:
+- The shared Engine deterministically checks stable signals, project state, policies, risk indicators, required fields, evidence, and host capabilities.
+- The host model reasons about ambiguous intent, trade-offs, and code semantics using the Engine-provided method/context.
+- A model-backed Hook handler may perform semantic analysis only where the host explicitly provides that capability, and it must remain bounded and auditable.
+- If a host cannot inject prompt context at entry, the bridge can still enforce supported deterministic pre-tool/post-tool/completion checks, while higher-level methodology becomes less automatic.
+
+### 4.2 Normalized event contract
 
 The shared contract should include the following fields when the host provides them:
 
