@@ -32,6 +32,7 @@ This index links the delivery plan to the GitHub issue tracker. The issues are o
 - [Hook audit and first-host selection](HOOK_AUDIT_AND_FIRST_HOST.md) — source-documented host comparison and provisional Codex CLI on Windows smoke-test choice.
 - [Codex Hook smoke-test protocol](CODEX_HOOK_SMOKE_TEST.md) — setup, three smoke tasks, harmless denial test, and failure cases.
 - [Privacy-minimizing Hook probe](../../scripts/phase0/codex_hook_probe.py) — temporary metadata-only recorder; not the CraftLayer Engine.
+- [Three reproducible Hook smoke tasks](../../evals/phase0/codex-hook-smoke/tasks/TASKS.md) — simple edit, intentional bug fix, and multi-file feature.
 
 ## Phase 1 — Shared Engineering Engine
 - [#12 — Engineering Entry and adaptive decision policy](../../issues/12)
