@@ -58,7 +58,7 @@ CraftLayer distinguishes live codebase inspection, procedural skills, reference 
 
 ## Current status
 
-**Design and validation.** The product blueprint and skill-review process are documented; implementation and the final skill bundle are not yet complete.
+**Phase 0 — Source Audit & Baseline is underway.** The product blueprint and skill-review process are documented; implementation and the final skill bundle are not yet complete. Initial source-audit findings are recorded in [docs/phase-0/INITIAL_FINDINGS.md](docs/phase-0/INITIAL_FINDINGS.md), and the [issue roadmap](docs/phase-0/README.md) tracks the ordered work.
 
 - [Complete Product Blueprint](docs/PROJECT_PLAN.md)
 - [Skill Review Register](docs/SKILL_REVIEW.md)
