@@ -29,6 +29,9 @@ This index links the delivery plan to the GitHub issue tracker. The issues are o
 - [Initial source audit findings](INITIAL_FINDINGS.md) — preliminary Cognee and skill-source findings; not the final Phase 0 report.
 - [Open Vetta capability findings](OPEN_VETTA_INITIAL_FINDINGS.md) — plugin, Skills, MCP, lifecycle Hooks, permissions, and limitations.
 - [Baseline evaluation protocol](BASELINE_EVALUATION_PROTOCOL.md) — task profiles, trace schema, grading, and pilot limitations.
+- [Hook audit and first-host selection](HOOK_AUDIT_AND_FIRST_HOST.md) — source-documented host comparison and provisional Codex CLI on Windows smoke-test choice.
+- [Codex Hook smoke-test protocol](CODEX_HOOK_SMOKE_TEST.md) — setup, three smoke tasks, harmless denial test, and failure cases.
+- [Privacy-minimizing Hook probe](../../scripts/phase0/codex_hook_probe.py) — temporary metadata-only recorder; not the CraftLayer Engine.
 
 ## Phase 1 — Shared Engineering Engine
 - [#12 — Engineering Entry and adaptive decision policy](../../issues/12)
