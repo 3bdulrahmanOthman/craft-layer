@@ -75,9 +75,12 @@ MCP may later expose search over Cognee-backed project knowledge, lessons, and d
 ~~~text
 craft-layer/
 ├── docs/          # Product, architecture, host, skill, and evidence decisions
-├── core/          # Host-neutral methodology and shared contracts
-├── engine/        # Shared Engineering Intelligence execution
-├── hooks/         # Normalized event/decision contract and common handler
+├── core/          # The one shared Engineering Intelligence Engine
+│   ├── entry/     # Task entry and classification
+│   ├── policy/    # Methodology and risk rules
+│   ├── assurance/ # Evidence and deterministic checks
+│   ├── state/     # Project continuity and correction capture
+│   └── hooks/     # Shared event/decision contract and runner
 ├── skills/        # Audited, task-triggered engineering procedures
 ├── scripts/       # Portable checks and validation utilities
 ├── evals/         # Baselines, fixtures, rubrics, and regression cases
