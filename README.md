@@ -56,7 +56,13 @@ CraftLayer will adopt, adapt, merge, split, reference, or reject individual skil
 
 CraftLayer distinguishes live codebase inspection, procedural skills, reference knowledge, and persistent engineering memory. Graph-based project context and systems such as Cognee, Memless, and KVCARD are optional research candidates, not required MVP dependencies. They will be integrated only if evaluation demonstrates a concrete improvement over host-native search and lightweight project state.
 
-## MCP-first delivery\n\nThe first product is an MCP server, not a host plugin. It will start with local STDIO for workspace-local access; Streamable HTTP can be added later if remote operation is justified and security, authentication, isolation, and data handling are designed. MCP gives compatible hosts a portable way to discover and call CraftLayer capabilities, but it does not guarantee that every task invokes CraftLayer or provide universal lifecycle hooks. Native plugins are a post-MCP enhancement when they materially improve activation or UX.\n\nInitial host compatibility research covers Codex, Claude Code, Cursor, Qoder, Antigravity, and Open Vetta. Support means connecting to MCP; it does not imply equal behavior or runtime validation.\n\n## Current status
+## MCP-first delivery
+
+The first product is an MCP server, not a host plugin. It will start with local STDIO for workspace-local access; Streamable HTTP can be added later if remote operation is justified and security, authentication, isolation, and data handling are designed. MCP gives compatible hosts a portable way to discover and call CraftLayer capabilities, but it does not guarantee that every task invokes CraftLayer or provide universal lifecycle hooks. Native plugins are a post-MCP enhancement when they materially improve activation or UX.
+
+Initial host compatibility research covers Codex, Claude Code, Cursor, Qoder, Antigravity, and Open Vetta. Support means connecting to MCP; it does not imply equal behavior or runtime validation.
+
+## Current status
 
 **Phase 0 — Source Audit & Baseline is underway.** The product blueprint and skill-review process are documented; implementation and the final skill bundle are not yet complete. Initial source-audit findings are recorded in [docs/phase-0/INITIAL_FINDINGS.md](docs/phase-0/INITIAL_FINDINGS.md), and the [issue roadmap](docs/phase-0/README.md) tracks the ordered work.
 
@@ -71,9 +77,10 @@ CraftLayer distinguishes live codebase inspection, procedural skills, reference 
 craft-layer/
 ├── docs/       # Product, architecture, host, and skill decisions
 ├── core/       # Shared host-neutral methodology and schemas
+├── mcp-server/ # First delivery surface; local STDIO initially
 ├── skills/     # Audited, task-triggered engineering skills
-├── hooks/      # Optional shared checks and host lifecycle bindings
-├── plugins/    # Thin host-specific packages
+├── hooks/      # Later host lifecycle bindings and shared checks
+├── plugins/    # Optional later thin host-specific packages
 ├── scripts/    # Setup and validation utilities
 ├── evals/      # Baselines, fixtures, rubrics, and regression cases
 └── tests/      # Automated tests for CraftLayer itself
@@ -84,7 +91,8 @@ This is the intended structure. Directories are added when they contain reviewed
 ## Design principles
 
 - **Native-first:** use host capabilities rather than rebuilding them.
-- **MCP-first, one core:** expose portable capabilities before host-specific packaging.\n- **Thin plugins later:** add only host capabilities MCP cannot provide, such as lifecycle hooks and native skill discovery.
+- **MCP-first, one core:** expose portable capabilities before host-specific packaging.
+- **Thin plugins later:** add only host capabilities MCP cannot provide, such as lifecycle hooks and native skill discovery.
 - **Focused skills:** load only what the task needs.
 - **Evidence over claims:** report checks accurately and disclose gaps.
 - **Adaptive depth:** scale process to scope, uncertainty, and risk.
