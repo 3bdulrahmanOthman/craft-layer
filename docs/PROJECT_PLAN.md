@@ -84,7 +84,11 @@ The engine should be callable as a local executable/library. A Hook invokes it f
 - **Learning governance:** extract candidate lessons from completed work, but require review before changing shared Skills or policies.
 - **Knowledge provider interface:** retrieve project decisions, code relationships, and lessons from Cognee or another approved provider.
 
-### 4.1.2 Automatic invocation versus semantic reasoning\n\nA prompt/session Hook can invoke CraftLayer automatically and inject compact, relevant guidance. The model does not need to remember to call an MCP tool for that event. The local Engine is not a second LLM: it handles deterministic signals, policy, state, and evidence, while semantic reasoning remains with the host model unless the host explicitly supports a bounded model-backed Hook handler. Where a host cannot inject context, the bridge can still perform supported deterministic pre-tool, post-tool, and completion checks; higher-level engineering methodology becomes less automatic and must be marked accordingly.\n\n### 4.1.3 Hook bridge contract
+### 4.1.2 Automatic invocation versus semantic reasoning
+
+A prompt/session Hook can invoke CraftLayer automatically and inject compact, relevant guidance. The model does not need to remember to call an MCP tool for that event. The local Engine is not a second LLM: it handles deterministic signals, policy, state, and evidence, while semantic reasoning remains with the host model unless the host explicitly supports a bounded model-backed Hook handler. Where a host cannot inject context, the bridge can still perform supported deterministic pre-tool, post-tool, and completion checks; higher-level engineering methodology becomes less automatic and must be marked accordingly.
+
+### 4.1.3 Hook bridge contract
 
 All host bridges use one normalized event contract, including:
 - Event type and event ID.
