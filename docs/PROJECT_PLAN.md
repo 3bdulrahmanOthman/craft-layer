@@ -435,7 +435,7 @@ A host may require a small plugin/extension to install its Hook bridge or expose
 
 ## 13. Repository structure
 
-The intended structure is:
+The structure keeps one shared Core/Engine. Host integrations live in a thin plugins folder; there are no separate engineering engines or policy trees per host.
 
 ```text
 craft-layer/
@@ -446,23 +446,22 @@ craft-layer/
 │   ├── ARCHITECTURE.md
 │   ├── HOST_COMPATIBILITY.md
 │   └── decisions/
-├── core/
+├── core/                    # The one CraftLayer Engineering Engine
 │   ├── entry/
-│   ├── policies/
-│   ├── checks/
-│   └── schemas/
-├── engine/                  # Shared host-neutral Engineering Engine
-├── hooks/                   # Shared event/decision contract and runner
-├── mcp-server/              # Optional secondary knowledge/search interface
-├── skills/                 # Reviewed, host-neutral procedures
-├── scripts/                # Setup, checks, and evaluation utilities
-├── evals/                  # Cases, fixtures, rubrics, and baselines
-├── tests/                  # Automated core/server tests
-└── plugins/                 # Thin host-specific Hook registration/config packages
+│   ├── policy/
+│   ├── skills/
+│   ├── assurance/
+│   ├── state/
+│   ├── providers/
+│   └── hooks/               # Shared event/decision contract and runner
+├── skills/                  # Reviewed, host-neutral procedures
+├── plugins/                 # Thin host-specific Hook registration/payload mapping
+├── scripts/                 # Portable checks and setup utilities
+├── evals/                   # Cases, fixtures, rubrics, and baselines
+└── tests/                   # Core and integration contract tests
 ```
 
-Directories are created only when they contain real implementation. Keep one authoritative home for each policy. Native host packages are added later only when justified by an observed MCP limitation.
-
+A plugin contains only host event registration, payload normalization, decision mapping, and installation metadata. It calls the one Core. Add the optional MCP interface only when knowledge/search value is demonstrated; do not create a mandatory MCP package just to invoke the Core.
 
 ## 14. MVP scope
 
