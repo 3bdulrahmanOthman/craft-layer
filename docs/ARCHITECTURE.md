@@ -41,7 +41,7 @@ Core responsibilities:
 
 The Engine should initially be a local library/CLI with a small, versioned request/response contract. Each Hook invocation starts or calls the same implementation. A permanently running CraftLayer agent runtime is not required.
 
-The Engine does not guarantee that an LLM's architectural judgment is correct. It can make criteria explicit, require review, check deterministic invariants, and refuse to report unsupported completion.
+The Engine does not become a second LLM or replace the host model's reasoning. Deterministic code handles stable risk signals, state transitions, schema checks, evidence freshness, and policy gates. Semantic judgments (for example, understanding a vague feature request or choosing between architectures) remain with the host agent/model or a model-backed Hook handler only where the host explicitly supports one. Prompt-entry Hooks can inject the Engine's compact, task-relevant process guidance so the host model can apply it without having to remember to call an MCP tool. The Engine cannot guarantee that an LLM's architectural judgment is correct; it can make criteria explicit, require appropriate review, check deterministic invariants, and refuse to report unsupported completion.
 
 ## 4. Host Hook bridges
 
@@ -57,7 +57,7 @@ A bridge is limited to:
 
 The bridge must not contain a second implementation of engineering methodology, task routing, or assurance policy. No per-host fork of the Engine is allowed.
 
-### 4.1 Normalized event contract
+### 4.1 Automatic entry versus semantic reasoning\n\nA prompt/session Hook can invoke CraftLayer automatically and return a compact instruction/context payload at the start of work. This solves the activation problem for that event: the model does not need to remember to call CraftLayer first. It does not mean the local Engine independently understands every semantic detail or can force the model to follow every recommendation.\n\nThe default division is:\n- The shared Engine deterministically checks stable signals, project state, policies, risk indicators, required fields, evidence, and host capabilities.\n- The host model reasons about ambiguous intent, trade-offs, and code semantics using the Engine-provided method/context.\n- A model-backed Hook handler may perform semantic analysis only where the host explicitly provides that capability, and it must remain bounded and auditable.\n- If a host cannot inject prompt context at entry, the bridge can still enforce supported deterministic pre-tool/post-tool/completion checks, while higher-level methodology becomes less automatic.\n\n### 4.2 Normalized event contract
 
 The shared contract should include the following fields when the host provides them:
 
@@ -72,7 +72,7 @@ The shared contract should include the following fields when the host provides t
 
 Missing data is represented as unavailable; the bridge must not fabricate context.
 
-### 4.2 Normalized decision contract
+### 4.3 Normalized decision contract
 
 The Engine returns a small typed result:
 
@@ -86,7 +86,7 @@ The Engine returns a small typed result:
 
 Each bridge maps these values according to its event-specific host contract. An unsupported or advisory outcome must never be described as a hard gate.
 
-### 4.3 Hook guarantees and failure policy
+### 4.4 Hook guarantees and failure policy
 
 A Hook firing automatically solves the "agent forgot to call CraftLayer" problem for the events it covers. It does not mean every activity is visible or blockable.
 
@@ -113,7 +113,7 @@ For a critical control, the Engine must distinguish:
 
 Security-sensitive operations must still rely on native permission systems, trusted/managed policy, sandboxing, and human approval. A user-level hook that fails open is not a security boundary.
 
-### 4.4 Selective event coverage
+### 4.5 Selective event coverage
 
 Do not run expensive analysis on every event. Prefer a small event set:
 
