@@ -33,6 +33,16 @@ Default location on Windows:
 
 Override with the environment variable CRAFTLAYER_PHASE0_LOG. The script refuses to write inside the current working directory.
 
+## 2.1 Run the local synthetic tests first
+
+From the repository root, run:
+
+    py -m unittest discover -s scripts/phase0 -p "test_*.py" -v
+
+The test file is [test_codex_hook_probe.py](../../scripts/phase0/test_codex_hook_probe.py). It validates local probe behavior only; it cannot verify Codex's Hook schema, trust, event delivery, or actual blocking.
+
+The three independent repositories and prompts are in [the Codex smoke-task pack](../../evals/phase0/codex-hook-smoke/tasks/TASKS.md). Use a fresh copy of each fixture per run.
+
 ## 3. Hook configuration
 
 Merge these entries into the existing user-level Codex hooks file:
@@ -147,7 +157,7 @@ If your installed Codex build does not recognize commandWindows, stop and verify
 
 ## 4. Three smoke tasks
 
-Use a disposable workspace, not the CraftLayer repository itself. Run each task from a fresh copy of the fixture so that the starting state is identical.
+Use the reproducible [task pack](../../evals/phase0/codex-hook-smoke/tasks/TASKS.md), not the CraftLayer repository itself. It contains separate fixtures for a simple README edit, a known discount-calculation bug, and a small multi-file feature. Run each task from a fresh copy of its fixture so that the starting state is identical.
 
 1. **Simple edit:** modify a sentence in a README. Confirm session/prompt, pre-tool, post-tool, and stop records.
 2. **Bug fix:** ask the agent to reproduce and fix one known failing unit test. Confirm shell/test events and the result event.
