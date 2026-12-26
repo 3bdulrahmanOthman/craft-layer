@@ -453,7 +453,7 @@ craft-layer/
 ├── core/                    # The one CraftLayer Engineering Engine
 │   ├── entry/
 │   ├── policy/
-│   ├── skills/
+│   ├── skill-routing/
 │   ├── assurance/
 │   ├── state/
 │   ├── providers/
