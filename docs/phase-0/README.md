@@ -27,6 +27,7 @@ This index links the delivery plan to the GitHub issue tracker. The issues are o
 
 ### Phase 0 artifacts
 - [Initial source audit findings](INITIAL_FINDINGS.md) — preliminary Cognee and skill-source findings; explicitly not the final Phase 0 report.
+- [Open Vetta capability findings](OPEN_VETTA_INITIAL_FINDINGS.md) — plugin, skills, MCP, lifecycle hooks, permissions, and limitations.
 
 ## Phase 1 — Portable Engineering Core
 - [#12 — Engineering Entry and adaptive decision policy](../../issues/12)
