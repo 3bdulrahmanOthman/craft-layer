@@ -57,7 +57,7 @@ Merge these entries into the existing user-level Codex hooks file:
 
     %USERPROFILE%\.codex\hooks.json
 
-Do not overwrite existing configuration. Replace the placeholder paths below with the absolute path to the checked-out CraftLayer repository. The commandWindows value is the Windows-specific command override.
+Do not overwrite existing configuration. The commandWindows value below uses the Python interpreter available in the user's current Windows environment and the confirmed checkout path J:/craft-layer. The generic command value is retained for non-Windows environments.
 
 ~~~json
 {
@@ -70,7 +70,7 @@ Do not overwrite existing configuration. Replace the placeholder paths below wit
           {
             "type": "command",
             "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
-            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "commandWindows": "python \"J:/craft-layer/scripts/phase0/codex_hook_probe.py\"",
             "timeout": 5,
             "statusMessage": "CraftLayer Phase 0: recording session event"
           }
@@ -83,7 +83,7 @@ Do not overwrite existing configuration. Replace the placeholder paths below wit
           {
             "type": "command",
             "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
-            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "commandWindows": "python \"J:/craft-layer/scripts/phase0/codex_hook_probe.py\"",
             "timeout": 5,
             "statusMessage": "CraftLayer Phase 0: recording prompt event"
           }
@@ -97,7 +97,7 @@ Do not overwrite existing configuration. Replace the placeholder paths below wit
           {
             "type": "command",
             "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
-            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "commandWindows": "python \"J:/craft-layer/scripts/phase0/codex_hook_probe.py\"",
             "timeout": 5,
             "statusMessage": "CraftLayer Phase 0: recording pre-tool event"
           }
@@ -111,7 +111,7 @@ Do not overwrite existing configuration. Replace the placeholder paths below wit
           {
             "type": "command",
             "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
-            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "commandWindows": "python \"J:/craft-layer/scripts/phase0/codex_hook_probe.py\"",
             "timeout": 5,
             "statusMessage": "CraftLayer Phase 0: recording post-tool event"
           }
@@ -124,7 +124,7 @@ Do not overwrite existing configuration. Replace the placeholder paths below wit
           {
             "type": "command",
             "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
-            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "commandWindows": "python \"J:/craft-layer/scripts/phase0/codex_hook_probe.py\"",
             "timeout": 5
           }
         ]
@@ -136,7 +136,7 @@ Do not overwrite existing configuration. Replace the placeholder paths below wit
           {
             "type": "command",
             "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
-            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "commandWindows": "python \"J:/craft-layer/scripts/phase0/codex_hook_probe.py\"",
             "timeout": 5
           }
         ]
@@ -148,7 +148,7 @@ Do not overwrite existing configuration. Replace the placeholder paths below wit
           {
             "type": "command",
             "command": "python3 /absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py",
-            "commandWindows": "py -3 \"C:/absolute/path/to/craft-layer/scripts/phase0/codex_hook_probe.py\"",
+            "commandWindows": "python \"J:/craft-layer/scripts/phase0/codex_hook_probe.py\"",
             "timeout": 5,
             "statusMessage": "CraftLayer Phase 0: recording completion event"
           }
@@ -186,6 +186,23 @@ Expected for a successful launch: the script prints `{}` and exits with code 0. 
 If `python` exits 0 but `py -3` fails, change **only** the Windows override (`commandWindows`) in the existing hooks file from `py -3` to `python`, preserving the exact absolute script path. Then restart/reload the CLI hook configuration, review/trust the changed definition in `/hooks`, and repeat one harmless `Get-Location` action.
 
 If both launchers exit 0 manually but Codex still reports code 1, open the failing event in `/hooks` and capture its displayed command/source and any stderr detail. Also verify whether the Windows override was actually selected. Do not replace `commandWindows` with a guessed field or change the probe code until the exact command Codex executed is known.
+
+## 3.1 Windows launcher diagnosis
+
+The user confirmed that py.exe is not installed or on PATH, while the python command is available. This explains the earlier Codex Hook process failure when the Windows command override used py -3. No probe code change or extra Python installation is required.
+
+The installed user's hook handler should use this exact Windows command:
+
+    python "J:/craft-layer/scripts/phase0/codex_hook_probe.py"
+
+Before restarting Codex, verify it manually in PowerShell:
+
+    '' | python "J:/craft-layer/scripts/phase0/codex_hook_probe.py"
+    "python exit=$LASTEXITCODE"
+
+Expected output is {} followed by python exit=0. Then change only the Windows command override for the four configured events (SessionStart, UserPromptSubmit, PreToolUse, PostToolUse) to the command above. Preserve the generic command property and all other Hook definitions.
+
+After saving, restart/reload Codex, open /hooks, and review/trust the changed definitions because their hashes have changed.
 
 ## 4. Three smoke tasks
 
