@@ -8,7 +8,7 @@
 
 ## 1. Product vision
 
-CraftLayer is a host-neutral engineering layer distributed through thin host plugins. It improves how an existing AI coding agent understands work, selects engineering practices, uses project context, implements changes, verifies outcomes, and preserves useful state.
+CraftLayer is a host-neutral Engineering Intelligence layer delivered first as a standalone MCP server. It improves how an existing AI coding agent understands work, selects engineering practices, uses project context, verifies outcomes, and preserves useful state. Native plugins/extensions are a later distribution layer for deeper host-specific activation, lifecycle hooks, skills, and installation—not a prerequisite for the first product.
 
 The user describes the outcome. CraftLayer supplies a compact engineering entry policy, selects only relevant reviewed skills, encourages appropriate native host capabilities, invokes available checks, and produces an honest completion and handoff summary.
 
@@ -57,11 +57,26 @@ CraftLayer may recommend or call host-native facilities through documented integ
 
 ## 4. Architecture
 
-### 4.1 Unified core and thin plugins
 
-There is one shared, host-neutral core. Host-specific packaging belongs only under `plugins/`. Each plugin maps the same core assets to the host's actual conventions: manifests, skill discovery, commands, hooks, MCP configuration, and installation lifecycle.
+### 4.1 Unified core with MCP-first delivery
 
-A plugin is an adapter/package, not a second implementation of engineering intelligence. Host differences are expressed as capability declarations and small integration mappings. Unsupported capabilities receive explicit fallbacks; feature parity is never assumed.
+There is one shared, host-neutral CraftLayer core. The first delivery surface is a standalone MCP server that exposes the core's engineering capabilities to any compatible MCP host through a small, stable tool/resource/prompt interface.
+
+The MCP server is the first product interface, not the owner of the engineering logic. It delegates to the same portable core services that may later be packaged by native plugins. Start with local STDIO because it runs near the active workspace and avoids requiring hosted infrastructure or a paid subscription. Add Streamable HTTP only when remote/shared use, authentication, and multi-user isolation are justified.
+
+The MCP server may expose:
+- A compact server instruction describing when CraftLayer tools are relevant and their limits.
+- A small set of model-invokable tools for task assessment, retrieving a relevant engineering procedure, project-context lookup, evidence/state capture, and correction capture.
+- Resources for reviewed skills, schemas, project state, and concise reference material.
+- Explicit prompts for users who want a named entry point or workflow.
+
+The tool surface must stay small and well-named. Avoid exposing every internal helper as a separate MCP tool; excessive tools increase discovery and selection overhead.
+
+MCP does not guarantee that every user request invokes CraftLayer. The host controls model/tool integration and the model chooses whether to call exposed tools. Server instructions and tool descriptions guide that choice but are not a hard entry gate. MCP also does not provide a universal session lifecycle hook, permission override, or native skill installer. The first release must state these boundaries honestly.
+
+Host plugins/extensions are a later thin layer. They may install native Skills, add a reliable entry command, wire lifecycle Hooks, register plugin-bundled MCP configuration, and streamline setup. They must reuse the same core and MCP contracts rather than implement engineering policy again.
+
+The core never depends on a single host. Host capability profiles and install recipes live in documentation and, later, under a plugin package only when a real native capability adds value.
 
 ### 4.2 Core components
 
@@ -281,26 +296,83 @@ CraftLayer contributes:
 
 If the host lacks a suitable permission gate, CraftLayer can warn, stop its own workflow, or ask the user; it must not claim it can prevent a tool action that the host still permits.
 
-## 11. MCP and external tools
 
-MCP is optional. Use it when a real external capability is needed (e.g. documentation lookup, issue tracking, observability, database inspection under user control), not to wrap static skill text or duplicate host tools.
+## 11. MCP-first product interface
 
-The plugin may provide documented MCP configuration examples or an optional server only when a concrete tool interface is justified. Each integration must document permissions, data flow, secrets handling, and failure behavior. The core remains usable without MCP.
+MCP is the first distribution mechanism for CraftLayer. The product ships as a server that can be registered in compatible coding hosts without requiring a host-native plugin.
 
-## 12. Host integrations
+### MCP responsibilities
 
-Initial integration targets are Open Vetta and Google Antigravity (AGY), as previously selected. The architecture remains host-neutral and is not limited to those hosts.
+The server exposes the portable CraftLayer capabilities through a deliberately small interface:
+- **Task assessment:** classify intent, scope, uncertainty, stable risk signals, and the recommended engineering depth.
+- **Guidance retrieval:** provide only the relevant reviewed skill/procedure and its expected outputs.
+- **Project intelligence access:** query the configured project-context provider (Cognee if approved), returning provenance and freshness.
+- **Evidence and state capture:** record structured evidence, handoff state, and correction candidates without falsely treating agent-written claims as independent verification.
+- **Resources/prompts:** make approved skill text, schemas, and explicit entry workflows discoverable when the host supports those MCP primitives.
 
-Each plugin under `plugins/<host>/` maps:
-- Installation and manifest format.
-- Skill discovery/metadata and activation behavior.
-- Entry command or instruction placement.
-- Supported lifecycle hooks and exact event semantics.
-- MCP configuration only if required.
-- Host permission/approval behavior and known limitations.
-- Setup, validation, upgrade, and troubleshooting.
+The tool surface must stay small and well-named. Avoid exposing every internal helper as a separate MCP tool; excessive tools increase discovery and selection overhead.
 
-Do not assume automatic skill selection works identically across hosts. Provide a manual invocation fallback. Record host version and compatibility test date. Additional hosts are added only after the core contract stabilizes.
+### Transport and workspace boundary
+
+- **Initial transport:** local STDIO server, configured per host. It runs on the developer's machine and may access only an explicitly configured/allowlisted workspace.
+- **Later transport:** Streamable HTTP only after authentication, tenant isolation, user consent, data retention, and remote workspace access are designed and tested.
+- Do not rely on MCP Roots for workspace discovery. The current MCP specification deprecates Roots; pass an explicit workspace identifier/path through trusted configuration or tool arguments.
+- Do not allow arbitrary filesystem paths from model-supplied arguments. Resolve configured workspace roots, enforce containment, and reject traversal/symlink escapes.
+- A remote server cannot see an unpushed local working tree unless the host or a local bridge provides it. Freshness must be explicit.
+
+### MCP limitations and fallbacks
+
+MCP standardizes context and tool exchange, not the host's agent loop or automatic workflow decisions. Therefore:
+- The model may not call CraftLayer for every task.
+- Tool/resource/prompt behavior and server-instruction consumption differ by client.
+- MCP cannot intercept ordinary shell/file operations unless the host calls a relevant CraftLayer tool or a later native Hook invokes it.
+- MCP cannot override host permissions or guarantee approvals.
+- Session lifecycle capture requires native hooks or explicit tool calls; the server must not assume it observes every prompt or tool result.
+- Skills can be served as resources or guidance through MCP, but this is not identical to installing a native Agent Skill with automatic discovery.
+- A client may not support every MCP primitive or extension; test actual behavior per host.
+
+Use server instructions and clear tool descriptions as helpful defaults. Provide explicit MCP prompts/tools as fallback. Add thin native plugins later where automatic entry, Skills, lifecycle Hooks, installer UX, or host-specific permission mapping materially improves reliability.
+
+### Cognee and external Project Intelligence
+
+Cognee is the leading optional Project Intelligence provider under evaluation. If approved, CraftLayer should use a narrow provider adapter to query Cognee's code graph, semantic/document retrieval, and persistent memory rather than implement a parallel graph/vector/session-memory stack.
+
+The CraftLayer MCP server may communicate with Cognee through its supported API/SDK or MCP interface. Choose one well-defined path after testing; do not proxy MCP-to-MCP by default if a direct, maintainable provider interface is available. On AGY, account for the existing Cognee plugin and avoid duplicate memory capture/recall. Cognee remains optional and CraftLayer must still work with native repository search when unavailable.
+
+MCP servers and external services must document permissions, local/remote data flow, secrets handling, project/user isolation, failure behavior, and deletion/retention. MCP is not a security sandbox.
+
+
+## 12. Cross-host strategy
+
+### First: compatible MCP clients
+
+The first usable product targets coding hosts that can connect to an MCP server. The compatibility audit covers:
+- OpenAI Codex (CLI/IDE/Desktop MCP client surfaces).
+- Claude Code.
+- Cursor.
+- Qoder CLI/IDE.
+- Google Antigravity (AGY).
+- Open Vetta.
+
+The first release does not promise identical behavior across these hosts. For each one, record: local STDIO configuration, remote HTTP support if relevant, whether server instructions are consumed, tools/resources/prompts visibility, approval model, tool lazy loading, project-scoped config, and how to invoke an explicit CraftLayer prompt/tool.
+
+Choose one no-subscription host/model for the baseline because an evaluation needs a controlled environment. That is a test choice, not permanent product exclusivity.
+
+### Later: native plugin/extension packages
+
+After the MCP server and core methodology have been validated, evaluate a thin native package for each host where it adds measurable value:
+- Native skill packaging and progressive disclosure.
+- Always-available entry instructions or slash commands.
+- Session/tool/completion lifecycle hooks.
+- Plugin-managed MCP installation and upgrades.
+- Host permission/approval and capability mapping.
+- Better onboarding and fewer manual configuration steps.
+
+A plugin is an optional integration shell around the same core and MCP contract. It must not contain a second Engineering Intelligence implementation or duplicate Cognee memory hooks. Start with hosts that have the strongest product value and best native lifecycle support; add Codex, Claude Code, Cursor, Qoder, AGY, Open Vetta, and others based on demand and compatibility tests.
+
+### Responsibility boundary
+
+The host owns agent loop, model calls, native orchestration, subagents, shell/filesystem/Git execution, approvals, sandbox, and permission enforcement. CraftLayer provides methodology, tools/resources, guidance, evidence contracts, and project-intelligence access. Native plugin hooks can improve activation later but do not create a competing runtime.
 
 ## 13. Repository structure
 
@@ -381,39 +453,49 @@ Diagnostic metrics:
 
 Use objective tests where possible, rubric-based review for qualitative quality, and human calibration. Do not make "90% of problems solved" claims without broad representative evidence.
 
-## 16. Roadmap
 
-**Phase 0 — Audit and baseline**
+## 16. Delivery roadmap
+
+### Phase 0 — Source Audit & Baseline
 - Inspect actual upstream skill files and dependencies.
-- Verify licenses and revisions.
-- Resolve overlap and produce the reviewed skill shortlist.
-- Verify initial host capabilities from official docs and practical installation.
-- Define baseline tasks and external logging.
+- Evaluate Cognee as the leading Project Intelligence provider.
+- Audit MCP compatibility across Codex, Claude Code, Cursor, Qoder, AGY, and Open Vetta.
+- Choose one accessible no-subscription host/model for the pilot.
+- Define the task set, graders, trace logging, and baseline.
+- Publish the MVP decision and remaining risks.
 
-**Phase 1 — Portable core**
-- Implement compact entry policy, risk signals, evidence schema, and reviewed skills.
-- Add minimal validators and regression cases.
-- Document correction capture and handoff.
+### Phase 1 — Portable MCP Core
+- Finalize the compact Engineering Entry policy, adaptive depth, and stable risk escalation rules.
+- Freeze the audited first-release skill set.
+- Implement a small MCP server exposing task assessment, guidance retrieval, project context, evidence/state, and correction capture.
+- Define resources/prompts and server instructions where supported.
+- Implement workspace allowlisting, provenance/freshness metadata, and privacy-conscious state storage.
+- Define evidence contracts and portable validators without pretending MCP can observe all host actions.
+- Validate local STDIO operation and document explicit/manual invocation.
 
-**Phase 2 — Host plugins**
-- Package the same core for Open Vetta and Antigravity.
-- Validate skill discovery, manual fallback, commands, hooks, and permissions.
-- Document unsupported capabilities honestly.
+### Phase 2 — Project Intelligence Provider & Host Compatibility
+- Complete the Cognee adoption decision.
+- If approved, add one optional Cognee provider adapter and test code graph, semantic retrieval, session memory, freshness, privacy, and isolation.
+- Validate MCP setup and capability behavior across the six target hosts.
+- Do not build native host plugins in this phase.
 
-**Phase 3 — Quality and continuity**
-- Add high-value deterministic checks.
-- Validate fresh evidence and handoff state.
-- Add security and untrusted-input regression cases.
+### Phase 3 — Evaluation & Refinement
+- Compare Native Host, minimal guidance, pinned Superpowers, and CraftLayer MCP.
+- Re-run conditions in an interleaved order, use independent holdout, and preserve task fixtures.
+- Remove tools/skills that do not improve success or cost.
+- Report uncertainty and avoid broad superiority claims from small samples.
 
-**Phase 4 — Evaluation and refinement**
-- Run baseline/intervention/holdout comparisons.
-- Remove low-value or duplicative components.
-- Tune token cost, latency, false activations, and user interruptions.
+### Phase 4 — First MCP Release
+- Package the MCP server for local installation and, only if justified, remote deployment.
+- Complete versioning, setup, security, privacy, troubleshooting, and compatibility docs.
+- Publish the skill catalog and evaluation report with honest limitations.
+- Validate install/upgrade/uninstall and a clean-user workflow.
 
-**Phase 5 — Optional intelligence extensions**
-- Test graph-based project context, Cognee, Memless, KVCARD, and other retrieval systems independently.
-- Integrate only the smallest component that demonstrably improves retrieval quality or context efficiency.
-- Add hosts and specialist packs based on demand and measured benefit.
+### Phase 5 — Native Plugins & Extensions (post-MCP)
+- Add thin native plugin/extension packages for hosts where Hooks, native Skills, commands, or managed MCP installation provide measurable value.
+- Reuse the same core and server contract.
+- Avoid duplicated policies and duplicated Cognee hooks.
+- Expand host-by-host after compatibility testing and user demand.
 
 ## 17. Definition of done
 
