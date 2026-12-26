@@ -150,7 +150,7 @@ The audit is complete only when:
 | Source | Branch-head revision inspected | Latest commit date observed | Repository license |
 |---|---|---|---|
 | Superpowers | `522986dabe61efd8bee711a6ffe30df679cf6195` | 2026-12-12 | MIT |
-| Matt Pocock Skills | `688f28b1fffc493a91d0d92e4f41? verified SHA in Phase 0 report` | 2026-12-23 | MIT |
+| Matt Pocock Skills | `688f28b1fffc493a91d0d92f4a41ec1a8a853194` | 2026-12-23 | MIT |
 | Well Architected | `9c71c926e07f8f7e8cdedf6d39b7ea1e9ed24e95` | 2026-12-17 | MIT |
 | Compound Engineering | `35101871e3b6af8974f05a2f042e8c12ba141bbf` | 2026-12-26 | MIT |
 
